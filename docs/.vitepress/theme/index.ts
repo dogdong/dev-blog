@@ -25,6 +25,7 @@ export default {
         'layout-bottom':()=>h(SponsorRail),
         'nav-bar-title-before':()=>h(OttoLogo),
         'doc-after':()=>frontmatter.value.article?h(SponsorCard):null,
+        'aside-outline-after':()=>frontmatter.value.article?h(SponsorCard):null,
         'doc-before':()=>{
           const {article:p,translation}=frontmatter.value
           if(!p)return null
