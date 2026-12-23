@@ -3,7 +3,7 @@ title: ChatGPT Plus 订阅心得
 date: 2026-12-23
 description: 分享没有国际支付渠道时订阅 ChatGPT Plus 的选择，以及我使用 chatgpt168 的个人体验。
 category: 使用心得
-tags: [ChatGPT, ChatGPT Plus, GPT Plus, chatgpt168, 订阅]
+tags: [ChatGPT, chatgpt168]
 draft: false
 ---
 

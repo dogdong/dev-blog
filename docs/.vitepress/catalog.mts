@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
 
-export const pinnedTags = ['AI', 'iOS']
+export const pinnedTags = ['AI', 'iOS', 'ChatGPT']
 function normalizeTag(value:unknown){
   const tag=String(value).trim()
   return pinnedTags.find(name=>name.toLowerCase()===tag.toLowerCase()) ?? tag
