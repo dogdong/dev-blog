@@ -46,7 +46,7 @@ const domain='chatgpt168.shop'
   .promo em{grid-column:1/-1;width:100%;text-align:center}
 }
 .compact{margin:0}
-.compact a{display:flex;flex-direction:column;text-align:center;gap:10px;min-height:240px;box-sizing:border-box;padding:34px 10px 12px;background:var(--vp-c-bg);box-shadow:0 8px 26px #17213b0c}
+.compact a{display:flex;flex-direction:column;text-align:center;gap:10px;padding:34px 10px 12px;background:var(--vp-c-bg);box-shadow:0 8px 26px #17213b0c}
 .compact svg{width:68px}
 .compact span{position:absolute;top:10px;left:12px;font-size:10px;line-height:18px;letter-spacing:0}
 .compact strong{font-size:15px;line-height:1.4;margin:0 0 4px;text-wrap:balance}

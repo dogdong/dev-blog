@@ -19,7 +19,15 @@ onMounted(()=>{
   </div>
 </template>
 <style scoped>
-.sponsor-rail{position:fixed;left:max(16px,calc(50vw - 756px));top:50%;width:150px;transform:translateY(-50%);z-index:5}
+.sponsor-rail{position:fixed;left:24px;top:50%;width:150px;transform:translateY(-50%);z-index:5;--travel:clamp(32px,8vh,92px)}
+@keyframes drift{
+  from{transform:translateY(calc(-50% - var(--travel)))}
+  to{transform:translateY(calc(-50% + var(--travel)))}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sponsor-rail{animation:drift 7s ease-in-out -3.5s infinite alternate}
+  .sponsor-rail:is(:hover,:focus-within){animation-play-state:paused}
+}
 button{position:absolute;top:3px;right:3px;width:30px;height:30px;font-size:18px;color:var(--vp-c-text-2);border-radius:50%}
 button:hover{background:var(--vp-c-default-soft)}
 @media(max-width:1359px),(max-height:539px),print{.sponsor-rail{display:none}}
