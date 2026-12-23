@@ -29,7 +29,8 @@ export default defineConfig({
     ['meta',{name:'theme-color',content:'#171817'}],
     ['meta',{name:'author',content:'奥托'}],
     ['meta',{name:'robots',content:'index,follow,max-image-preview:large'}],
-    ['meta',{name:'google-site-verification',content:'z9JO6Sh2EOO_2EVeX74zzQ5Yd1l58uhCm9YWVFtudS0'}]
+    ['meta',{name:'google-site-verification',content:'z9JO6Sh2EOO_2EVeX74zzQ5Yd1l58uhCm9YWVFtudS0'}],
+    ['meta',{name:'baidu-site-verification',content:'codeva-amGZf285So'}]
   ],
   srcExclude:drafts,
   transformPageData(page){
