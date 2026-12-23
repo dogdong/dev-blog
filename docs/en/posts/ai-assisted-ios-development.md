@@ -22,7 +22,7 @@ Mapping API fields to Swift properties is a good first task for an assistant. He
 ~~~json
 {
   "user_id": 10086,
-  "nickname": "dogdong",
+  "nickname": "Otto",
   "avatar_url": "https://example.com/avatar.png",
   "is_vip": true
 }

@@ -43,7 +43,7 @@ export function catalog(root:string) {
 const escapeXML=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 export function feeds(out:string,posts:ReturnType<typeof catalog>['posts']){
   for(const prefix of ['', 'en/']){
-    const title=prefix?'dogdong · Writing':'dogdong · 文章'
+    const title=prefix?'Otto · Writing':'奥托 · 文章'
     const entries=posts.filter(p=>p.path.startsWith(prefix+'posts/')).map(p=>{
       const link=escapeXML(new URL(p.url.slice(1),origin).href)
       return `<item><title>${escapeXML(p.title)}</title><link>${link}</link><guid>${link}</guid>

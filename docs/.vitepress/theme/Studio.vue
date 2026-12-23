@@ -18,9 +18,9 @@ onUnmounted(()=>sculpture?.dispose())
 <div class="studio">
   <section class="hero">
     <div>
-      <small><b>●</b> DOGDONG / {{en?'Software developer':'软件开发者'}}</small>
+      <small><b>●</b> {{en?'Otto':'奥托'}} / {{en?'Software developer':'软件开发者'}}</small>
       <h1>{{en?'I build apps':'做软件，'}}<br>{{en?'and write':'也写博客'}}<b>.</b></h1>
-      <p>{{en?'I build mobile apps, experiment with interactions, and write about the decisions behind them.':'你好，我是 dogdong。我做移动应用，偶尔试验新的交互，也写下开发过程中的选择和取舍。'}}</p>
+      <p>{{en?'Hi, I’m Otto. I build mobile apps, experiment with interactions, and write about the decisions behind them.':'你好，我是奥托。我做移动应用，偶尔试验新的交互，也写下开发过程中的选择和取舍。'}}</p>
       <a class="cta" :href="link('projects/')">{{en?'Explore projects':'看看我的作品'}} ↗</a>
     </div>
     <figure>

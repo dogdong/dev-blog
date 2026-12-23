@@ -22,7 +22,7 @@ draft: false
 ~~~json
 {
   "user_id": 10086,
-  "nickname": "dogdong",
+  "nickname": "奥托",
   "avatar_url": "https://example.com/avatar.png",
   "is_vip": true
 }

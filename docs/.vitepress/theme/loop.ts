@@ -360,6 +360,7 @@ export function mount(canvas:HTMLCanvasElement,url:string){
  })
  resize.observe(canvas)
  return {dispose(){
+  bot.dispose()
   debug?.remove()
   observer.disconnect();motion.removeEventListener('change',draw)
   ctrl.abort();resize.disconnect();cancelAnimationFrame(frame)

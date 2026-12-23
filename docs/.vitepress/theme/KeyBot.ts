@@ -1,3 +1,4 @@
+import {eyes,setEyes,type Mood} from './eyes'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
@@ -11,11 +12,12 @@ function makeDisplay(){
   const map=new T.CanvasTexture(canvas)
   map.colorSpace=T.SRGBColorSpace
   let last=''
-  function paint(mood:string,x:number,y:number){
+  function paint(mood:Mood,x:number,y:number){
     const dx=Math.round(x*2),dy=Math.round(y)
     const key=mood+':'+dx+':'+dy
     if(last===key)return
     last=key
+    setEyes(mood,dx,dy)
     ctx.clearRect(0,0,480,240)
     ctx.fillStyle='#89faff'
     ctx.shadowColor='#00cdff';ctx.shadowBlur=15
@@ -23,20 +25,8 @@ function makeDisplay(){
       ctx.fillRect(240+i*12,120+j*12,11,11)
     }
     for(const s of [-1,1]){
-      const cx=s*10+dx
-      for(let i=-2;i<=2;i++){
-        if(mood==='sleep'||mood==='blink')dot(cx+i,0)
-        else if(mood==='dance'){
-          const yy=Math.abs(i)-3
-          dot(cx+i,yy);dot(cx+i,yy+1)
-        }else if(mood==='wow'){
-          const h=Math.round(Math.sqrt(6-i*i))
-          dot(cx+i,-1+h);dot(cx+i,-1-h)
-          if(Math.abs(i)===2)dot(cx+i,-1)
-        }else if(Math.abs(i)<=1){
-          for(let j=-4;j<=1;j++)dot(cx+i,j+dy)
-        }
-      }
+      for(const pixel of eyes.value.pixels)
+        dot(s*10+dx+pixel.x,pixel.y-1+dy)
     }
     if(mood==='wow'){
       for(const i of [-1,1]){dot(i,4);dot(0,4+i)}
@@ -186,6 +176,7 @@ export function addKeyBot(board:T.Group){
       }else interval=.43
       beat=activity=now
     },
+    dispose(){setEyes('idle')},
     moving(){return dance>.001||sleep>0&&sleep<1||performance.now()-beat<1000},
     update(now:number,animate:boolean){
       const dt=clamp((now-last)/1000,0,.08)
@@ -201,7 +192,7 @@ export function addKeyBot(board:T.Group){
       accent=damp(accent,animate&&age<.11?1:0,age<.11?23:6,dt)
       const step=sin(phase),sway=sin(phase-.32),nod=cos(2*phase)
       const surprise=animate&&age<.72&&up<.55
-      const mood=rest>.48?'sleep':up>.47?'dance':surprise?'wow':t%4.3>4.15?'blink':'idle'
+      const mood=rest>.48?'sleep':up>.47?'dance':surprise?'wow':t%4.3>4.15?'blink':Math.abs(x)+Math.abs(y)>.15?'watch':'idle'
       face.paint(mood,x,y)
       root.quaternion.copy(board.quaternion).invert().multiply(roll.setFromAxisAngle(zAxis,board.rotation.z*.46))
       shadow.scale.set(3.7+rest*2.6,1.45,1)

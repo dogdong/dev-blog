@@ -9,7 +9,7 @@ function locale(en: boolean) {
   return {
     label: en ? 'English' : '简体中文',
     lang: en ? 'en' : 'zh-CN',
-    title: en ? 'dogdong · Studio' : 'dogdong · 开发博客',
+    title: en ? 'Otto · Studio' : '奥托 · 开发博客',
     themeConfig: {
       nav: ['', 'posts/', 'projects/', 'about'].map((slug,i)=>({text:names[i],link:base+slug})),
       outline: {label:en?'On this page':'本页目录'},
@@ -42,12 +42,12 @@ export default defineConfig({
   },
   transformHead({pageData}){
     const prefix=pageData.relativePath.startsWith('en/')?'en/':''
-    return [['link',{rel:'alternate',type:'application/rss+xml',title:'dogdong RSS',href:base+prefix+'feed.xml'}]]
+    return [['link',{rel:'alternate',type:'application/rss+xml',title:prefix?'Otto RSS':'奥托 RSS',href:base+prefix+'feed.xml'}]]
   },
   buildEnd({outDir}){feeds(outDir,posts)},
   locales:{root:locale(false),en:locale(true)},
   themeConfig:{
-    siteTitle:'dogdong.',
+    siteTitle:false,
     search:{
       provider:'local',
       options:{locales:{

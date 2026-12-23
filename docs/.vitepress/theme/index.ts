@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import {computed, h, provide} from 'vue'
 import {dataSymbol, useData, withBase} from 'vitepress'
+import OttoLogo from './OttoLogo.vue'
 import Studio from './Studio.vue'
 import Writing from './Writing.vue'
 import './style.css'
@@ -19,6 +20,7 @@ export default {
         return {...theme.value,i18nRouting:()=>fm.translation||fallback}
       })})
       return ()=>h(DefaultTheme.Layout,null,{
+        'nav-bar-title-before':()=>h(OttoLogo),
         'doc-before':()=>{
           const {article:p,translation}=frontmatter.value
           if(!p)return null
