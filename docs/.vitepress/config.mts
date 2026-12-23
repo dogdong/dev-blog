@@ -21,6 +21,7 @@ function locale(en: boolean) {
 }
 export default defineConfig({
   base,
+  head:[['link',{id:'otto-icon',rel:'icon',type:'image/svg+xml',sizes:'any',href:base+'favicon.svg'}]],
   srcExclude:drafts,
   transformPageData(page){
     const path=page.relativePath
