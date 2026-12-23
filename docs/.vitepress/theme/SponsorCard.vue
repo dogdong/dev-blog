@@ -24,9 +24,9 @@ const domain='chatgpt168.shop'
 </template>
 
 <style scoped>
-.promo{container-type:inline-size;margin:32px 0;--panel:#ffffffa8;--line:#dcdedc;--muted:#666b77;--btn:#eef3fb}
+.promo{container-type:inline-size;width:100%;box-sizing:border-box;margin:32px 0;--panel:#ffffffa8;--line:#dcdedc;--muted:#666b77;--btn:#eef3fb}
 .dark .promo{--panel:#212325;--line:#363a40;--muted:#acb1bc;--btn:#303947}
-.promo a{display:flex;align-items:center;gap:23px;padding:23px 28px;border:1px solid var(--line);background:var(--panel);border-radius:16px;color:var(--vp-c-text-1);text-decoration:none;transition:border-color .2s}
+.promo a{display:flex;align-items:center;gap:23px;width:100%;box-sizing:border-box;padding:23px 28px;border:1px solid var(--line);background:var(--panel);border-radius:16px;color:var(--vp-c-text-1);text-decoration:none;transition:border-color .2s}
 .promo a:is(:hover,:focus-visible){border-color:var(--vp-c-brand-1)}
 .promo svg{width:78px;flex:none}
 .promo span{font-size:12px;letter-spacing:.5px;color:var(--muted)}
