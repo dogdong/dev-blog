@@ -2,6 +2,12 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
 
+export const pinnedTags = ['AI', 'iOS']
+function normalizeTag(value:unknown){
+  const tag=String(value).trim()
+  return pinnedTags.find(name=>name.toLowerCase()===tag.toLowerCase()) ?? tag
+}
+
 export const base = '/dev-blog/'
 const origin = 'https://dogdong.github.io' + base
 const words = (text:string) => text.match(/[\p{Script=Han}]|[a-zA-Z0-9À-ž]+/gu)?.length ?? 0
@@ -24,7 +30,7 @@ export function catalog(root:string) {
       const date=String(meta.date||'')
       if(!title || !/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) ||
         new Date(date).toISOString().slice(0,10)!==date)throw Error(path+' 需要标题和有效日期 YYYY-MM-DD')
-      const tags=[...new Set<string>([meta.tags||[]].flat().map(String))]
+      const tags=[...new Set<string>([meta.tags||[]].flat().map(normalizeTag).filter(Boolean))]
       const text=body.replace(/![.*?]\(.*?\)/g,'').replace(/\]\(.*?\)/g,']')
       const minutes=Math.max(1,Math.ceil(words(text)/(prefix?220:350)))
       return [{path,url:'/'+path.replace(/\.md$/,'.html'),date,title:String(title),tags,minutes,

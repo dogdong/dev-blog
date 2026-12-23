@@ -22,7 +22,7 @@ const archive=computed(()=>months.value.map(date=>({
     </header>
     <div class="filters">
       <FilterMenu v-model="category" :label="en?'Category':'分类'" :all="en?'All categories':'全部分类'" :items="unique(posts.map(p=>p.category))" />
-      <FilterMenu v-model="tag" :label="en?'Tag':'标签'" :all="en?'All tags':'全部标签'" :items="unique(posts.flatMap(p=>p.tags))" />
+      <FilterMenu v-model="tag" :label="en?'Tag':'标签'" :all="en?'All tags':'全部标签'" :items="unique([...frontmatter.pinnedTags,...posts.flatMap(p=>p.tags)])" />
       <FilterMenu v-model="month" :label="en?'Archive':'归档'" :all="en?'All months':'全部月份'" :items="months" />
       <button v-if="category||tag||month" @click="category=tag=month=''">{{en?'Reset':'重置'}}</button>
     </div>

@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { base, catalog, feeds } from './catalog.mts'
+import { base, catalog, feeds, pinnedTags } from './catalog.mts'
 import { defineConfig } from 'vitepress'
 const root=fileURLToPath(new URL('../',import.meta.url))
 const {posts,drafts}=catalog(root)
@@ -30,7 +30,10 @@ export default defineConfig({
     const fm=page.frontmatter
     const list=posts.filter(p=>p.path.startsWith(prefix+'posts/'))
     if(local==='index.md')fm.latest=list.slice(0,3)
-    if(local==='posts/index.md')fm.writing=list
+    if(local==='posts/index.md'){
+      fm.writing=list
+      fm.pinnedTags=pinnedTags
+    }
     const post=list.find(p=>p.path===path)
     if(post){
       fm.article=post
