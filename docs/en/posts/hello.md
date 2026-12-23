@@ -22,6 +22,6 @@ A decision is much easier to revisit when I remember the constraints and alterna
 
 ## What's next
 
-I’ll add more projects and articles as I go. You can find my public code on [GitHub](https://github.com/dogdong).
+I’ll add more projects and articles as I go. You can find my public code on [GitHub](https://github.com/yy-otto).
 
 [All writing](./)

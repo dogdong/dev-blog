@@ -1,5 +1,7 @@
 import { fileURLToPath } from 'node:url'
-import { base, catalog, feeds, pinnedTags } from './catalog.mts'
+import { base, catalog, feeds, origin, pinnedTags } from './catalog.mts'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
 const root=fileURLToPath(new URL('../',import.meta.url))
 const {posts,drafts}=catalog(root)
@@ -21,7 +23,13 @@ function locale(en: boolean) {
 }
 export default defineConfig({
   base,
-  head:[['link',{id:'otto-icon',rel:'icon',type:'image/svg+xml',sizes:'any',href:base+'favicon.svg'}]],
+  description: '奥托的中英双语开发博客，记录移动开发、前端实践、AI 协作和个人作品。',
+  head:[
+    ['link',{id:'otto-icon',rel:'icon',type:'image/svg+xml',sizes:'any',href:base+'favicon.svg'}],
+    ['meta',{name:'theme-color',content:'#171817'}],
+    ['meta',{name:'author',content:'奥托'}],
+    ['meta',{name:'robots',content:'index,follow,max-image-preview:large'}]
+  ],
   srcExclude:drafts,
   transformPageData(page){
     const path=page.relativePath
@@ -43,9 +51,100 @@ export default defineConfig({
   },
   transformHead({pageData}){
     const prefix=pageData.relativePath.startsWith('en/')?'en/':''
-    return [['link',{rel:'alternate',type:'application/rss+xml',title:prefix?'Otto RSS':'奥托 RSS',href:base+prefix+'feed.xml'}]]
+    const en=prefix==='en/'
+    const local=pageData.relativePath.slice(prefix.length)
+    const route=local==='index.md'
+      ? prefix
+      : prefix+local.replace(/\.md$/,'.html')
+    const url=origin+route
+    const zhRoute=local==='index.md'
+      ? ''
+      : local.replace(/\.md$/,'.html')
+    const enRoute=local==='index.md'
+      ? 'en/'
+      : 'en/'+local.replace(/\.md$/,'.html')
+    const title=String(pageData.title||pageData.frontmatter.title||(en?'Otto · Studio':'奥托 · 开发博客'))
+    const description=String(pageData.frontmatter.description||
+      (en?'Development notes on mobile apps, front-end practice, AI-assisted work, and personal projects.'
+        :'移动开发、前端实践、AI 协作与个人作品的开发笔记。'))
+    const article=pageData.frontmatter.article
+    const tags=article?.tags||pageData.frontmatter.tags||[]
+    const result:any[]=[
+      ['link',{rel:'alternate',type:'application/rss+xml',title:en?'Otto RSS':'奥托 RSS',href:base+prefix+'feed.xml'}],
+      ['link',{rel:'canonical',href:url}]
+    ]
+    if(article){
+      result.push(
+        ['link',{rel:'alternate',hreflang:en?'en':'zh-CN',href:url}],
+        ...((pageData.frontmatter.translation
+          ? [[ 'link',{rel:'alternate',hreflang:en?'zh-CN':'en',href:origin+pageData.frontmatter.translation.slice(1)}]]
+          : []))
+      )
+    }else{
+      result.push(
+        ['link',{rel:'alternate',hreflang:'zh-CN',href:origin+zhRoute}],
+        ['link',{rel:'alternate',hreflang:'en',href:origin+enRoute}]
+      )
+    }
+    result.push(
+      ['link',{rel:'alternate',hreflang:'x-default',href:origin+zhRoute}],
+      ['meta',{property:'og:locale',content:en?'en_US':'zh_CN'}],
+      ['meta',{property:'og:type',content:article?'article':'website'}],
+      ['meta',{property:'og:site_name',content:en?'Otto · Studio':'奥托 · 开发博客'}],
+      ['meta',{property:'og:title',content:title}],
+      ['meta',{property:'og:description',content:description}],
+      ['meta',{property:'og:url',content:url}],
+      ['meta',{name:'twitter:card',content:'summary'}],
+      ['meta',{name:'twitter:title',content:title}],
+      ['meta',{name:'twitter:description',content:description}],
+      ['meta',{name:'description',content:description}]
+    )
+    if(article){
+      result.push(
+        ['meta',{property:'article:published_time',content:article.date}],
+        ...tags.map((tag:string)=>['meta',{property:'article:tag',content:tag}]),
+        ['script',{type:'application/ld+json'},JSON.stringify({
+          '@context':'https://schema.org',
+          '@type':'BlogPosting',
+          headline:title,
+          description,
+          datePublished:article.date,
+          dateModified:article.date,
+          inLanguage:en?'en':'zh-CN',
+          mainEntityOfPage:{'@type':'WebPage','@id':url},
+          author:{'@type':'Person',name:en?'Otto':'奥托'},
+          publisher:{'@type':'Person',name:en?'Otto':'奥托'},
+          keywords:tags.join(', ')
+        })]
+      )
+    }else{
+      result.push(['script',{type:'application/ld+json'},JSON.stringify({
+        '@context':'https://schema.org',
+        '@type':'WebSite',
+        name:en?'Otto · Studio':'奥托 · 开发博客',
+        description,
+        inLanguage:en?'en':'zh-CN',
+        url:origin+prefix
+      })])
+    }
+    return result
   },
-  buildEnd({outDir}){feeds(outDir,posts)},
+  buildEnd({outDir}){
+    feeds(outDir,posts)
+    const routes=new Set([
+      '', 'posts/', 'projects/', 'about/',
+      'en/', 'en/posts/', 'en/projects/', 'en/about/'
+    ])
+    for(const post of posts)routes.add(post.url.slice(1).replace(/\.html$/,'.html'))
+    const urls=[...routes].map(route=>origin+route)
+    mkdirSync(outDir,{recursive:true})
+    writeFileSync(join(outDir,'robots.txt'),
+      `User-agent: *\nAllow: /\n\nSitemap: ${origin}sitemap.xml\n`)
+    writeFileSync(join(outDir,'sitemap.xml'),
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
+        urls.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')
+      }\n</urlset>\n`)
+  },
   locales:{root:locale(false),en:locale(true)},
   themeConfig:{
     siteTitle:false,
@@ -67,6 +166,6 @@ export default defineConfig({
         en:{translations:{button:{buttonText:'Search',buttonAriaLabel:'Search this site'}}}
       }}
     },
-    socialLinks:[{icon:'github',link:'https://github.com/dogdong'}]
+    socialLinks:[{icon:'github',link:'https://github.com/yy-otto'}]
   }
 })

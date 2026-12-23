@@ -29,7 +29,7 @@ I had a VPS running Ubuntu 24 with OpenVPN on it. I had a domain, too, although 
 
 Then we started talking about how I’d publish the next article. I could write in Markdown and generate the project pages ahead of time. All I really needed was somewhere to serve static files.
 
-I left my existing blog and domain alone, created a separate [dev-blog repository](https://github.com/dogdong/dev-blog), and put the new site on GitHub Pages. The VPS kept doing its original job.
+I left my existing blog and domain alone, created a separate [dev-blog repository](https://github.com/yy-otto/dev-blog), and put the new site on GitHub Pages. The VPS kept doing its original job.
 
 ## 02. A template got me started. I still had to find the design.
 
@@ -235,7 +235,7 @@ The test script creates temporary posts to check homepage ordering, draft exclus
 
 ![GitHub CLI reports an 18-second build and a 9-second deployment for the previous article](/images/build-blog/deploy.webp)
 
-*An excerpt from the GitHub CLI output for the [previous article’s deployment](https://github.com/dogdong/dev-blog/actions/runs/51353161429).*
+*An excerpt from the GitHub CLI output for the [previous article’s deployment](https://github.com/yy-otto/dev-blog/actions/runs/51353161429).*
 
 I started out planning to install Git on a VPS. Now a push publishes the site. The real savings come every time I write another post.
 
@@ -267,4 +267,4 @@ That might be my favorite thing about personal projects.
 
 ---
 
-[Source code](https://github.com/dogdong/dev-blog) · [Play the keyboard](/en/) · [Previous post: AI-Assisted iOS Development](./ai-assisted-ios-development.md)
+[Source code](https://github.com/yy-otto/dev-blog) · [Play the keyboard](/en/) · [Previous post: AI-Assisted iOS Development](./ai-assisted-ios-development.md)

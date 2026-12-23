@@ -29,7 +29,7 @@ draft: false
 
 聊到「以后怎么更新文章」时，需求反而清楚了。文章可以写成 Markdown，作品页也能提前生成。我需要的只是一个能把静态文件发出去的地方。
 
-于是我保留了原来的博客和域名，另建了 [dev-blog 仓库](https://github.com/dogdong/dev-blog)，把新站放在 GitHub Pages。那台 VPS 继续干它原来的活。
+于是我保留了原来的博客和域名，另建了 [dev-blog 仓库](https://github.com/yy-otto/dev-blog)，把新站放在 GitHub Pages。那台 VPS 继续干它原来的活。
 
 ## 02. 模板解决了启动问题，没解决我想要什么
 
@@ -235,7 +235,7 @@ git push origin main
 
 ![GitHub CLI 输出显示上一篇文章构建耗时 18 秒，部署耗时 9 秒](/images/build-blog/deploy.webp)
 
-*上一篇文章的 [GitHub Actions 运行记录](https://github.com/dogdong/dev-blog/actions/runs/51353161429)，截取自 GitHub CLI 输出。*
+*上一篇文章的 [GitHub Actions 运行记录](https://github.com/yy-otto/dev-blog/actions/runs/51353161429)，截取自 GitHub CLI 输出。*
 
 从最初想在 VPS 上安装 Git，到现在写完文章推送一次就能上线，省下的是以后每次更新都要重复的工作。
 
@@ -267,4 +267,4 @@ AI 帮我搭原型、写 Vue 组件和着色器、配部署流程，也帮我整
 
 ---
 
-[项目源码](https://github.com/dogdong/dev-blog) · [去首页试弹](/) · [上一篇：AI 辅助 iOS 开发](./ai-assisted-ios-development.md)
+[项目源码](https://github.com/yy-otto/dev-blog) · [去首页试弹](/) · [上一篇：AI 辅助 iOS 开发](./ai-assisted-ios-development.md)

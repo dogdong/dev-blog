@@ -9,7 +9,7 @@ function normalizeTag(value:unknown){
 }
 
 export const base = '/dev-blog/'
-const origin = 'https://dogdong.github.io' + base
+export const origin = 'https://yy-otto.github.io' + base
 const words = (text:string) => text.match(/[\p{Script=Han}]|[a-zA-Z0-9À-ž]+/gu)?.length ?? 0
 
 export function catalog(root:string) {

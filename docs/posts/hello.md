@@ -22,4 +22,4 @@ description: 关于这个博客会记录什么，以及如何整理项目与技�
 
 ## 接下来
 
-随着项目推进，这里会逐步补充更完整的文章与作品。公开代码可以在 [GitHub](https://github.com/dogdong) 查看。
+随着项目推进，这里会逐步补充更完整的文章与作品。公开代码可以在 [GitHub](https://github.com/yy-otto) 查看。

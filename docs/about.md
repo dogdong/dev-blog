@@ -6,6 +6,6 @@ title: 关于
 
 我是奥托，一名开发者。这里是我的个人博客，记录开发中的问题、想法与实践。
 
-- [GitHub](https://github.com/dogdong)
+- [GitHub](https://github.com/yy-otto)
 - [文章](/posts/)
 - [作品](/projects/)

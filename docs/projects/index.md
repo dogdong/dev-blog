@@ -11,4 +11,4 @@ title: 作品
 以 VitePress 构建的个人博客，用于整理文章与作品。当前版本正在持续完善。
 
 - [阅读文章](/posts/)
-- [查看源码](https://github.com/dogdong/dev-blog)
+- [查看源码](https://github.com/yy-otto/dev-blog)
