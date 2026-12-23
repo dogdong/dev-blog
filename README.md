@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://yy-otto.github.io/dev-blog/" target="_blank">
+  <a href="https://blog.chatgpt168.shop/" target="_blank">
     <img src="./docs/public/otto-dance.svg" width="140" alt="Otto Logo">
   </a>
 
@@ -7,8 +7,8 @@
 
 记录移动开发、前端实践、AI 协作与个人作品的中英双语博客。
 
-[![中文站点](https://img.shields.io/badge/中文站点-访%20问-4F46E5?style=for-the-badge&logo=github&logoColor=white)](https://yy-otto.github.io/dev-blog/)
-[![English](https://img.shields.io/badge/English-Visit-2563EB?style=for-the-badge&logo=googletranslate&logoColor=white)](https://yy-otto.github.io/dev-blog/en/)
+[![中文站点](https://img.shields.io/badge/中文站点-访%20问-4F46E5?style=for-the-badge&logo=github&logoColor=white)](https://blog.chatgpt168.shop/)
+[![English](https://img.shields.io/badge/English-Visit-2563EB?style=for-the-badge&logo=googletranslate&logoColor=white)](https://blog.chatgpt168.shop/en/)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yy-otto/dev-blog)
 
 ![VitePress](https://img.shields.io/badge/VitePress-646CFF?style=flat-square&logo=vitepress&logoColor=white)
@@ -50,7 +50,7 @@ pnpm install --frozen-lockfile
 pnpm docs:dev
 ```
 
-本地开发服务器默认运行在 `http://localhost:5173/dev-blog/`。
+本地开发服务器默认运行在 `http://localhost:5173/`。
 
 ## 写文章
 
@@ -133,5 +133,5 @@ scripts/
 
 ## 订阅
 
-- [中文 RSS](https://yy-otto.github.io/dev-blog/feed.xml)
-- [English RSS](https://yy-otto.github.io/dev-blog/en/feed.xml)
+- [中文 RSS](https://blog.chatgpt168.shop/feed.xml)
+- [English RSS](https://blog.chatgpt168.shop/en/feed.xml)
