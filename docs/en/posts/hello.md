@@ -1,0 +1,19 @@
+# Where my development notes begin
+
+This is where I collect my projects and write about building software.
+
+## Why I write
+
+A decision is much easier to revisit when I remember the constraints and alternatives. I want each post to explain what went wrong, what I tried, and what finally worked.
+
+## What goes here
+
+- **Development notes** on implementation and debugging.
+- **Project stories** about goals, design choices, and room for improvement.
+- **Reading notes** on questions worth exploring.
+
+## What's next
+
+I’ll add more projects and articles as I go. You can find my public code on [GitHub](https://github.com/dogdong).
+
+[All writing](./)

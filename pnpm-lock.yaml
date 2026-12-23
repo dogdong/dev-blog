@@ -7,6 +7,13 @@ settings:
 importers:
 
   .:
+    dependencies:
+      three:
+        specifier: 0.188.0
+        version: 0.188.0
+      vue:
+        specifier: ^3.5.48
+        version: 3.5.48
     devDependencies:
       vitepress:
         specifier: 2.0.0-alpha.21
@@ -547,6 +554,9 @@ packages:
 
   tabbable@6.5.3:
     resolution: {integrity: sha512-j4SIctxVKG30ZFqT+NETm1f6NS5fiE6WGCXvwvwnUTKB1GptoRzY1oHbBroG2B7aAalbCOVwXZouUXqgbwnEAQ==}
+
+  three@0.188.0:
+    resolution: {integrity: sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==}
 
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
@@ -1110,6 +1120,8 @@ snapshots:
       character-entities-legacy: 3.0.0
 
   tabbable@6.5.3: {}
+
+  three@0.188.0: {}
 
   tinyglobby@0.2.17:
     dependencies:

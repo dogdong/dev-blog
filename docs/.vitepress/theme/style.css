@@ -1,0 +1,41 @@
+:root{--vp-c-bg:#f7f6f2;--vp-c-brand-1:#425b96;--vp-nav-bg-color:var(--vp-c-bg)}
+html.dark{--vp-c-bg:#171817;--vp-c-brand-1:#a7beef}
+.VPNavBarTitle .title{font:bold 25px Arial;letter-spacing:-1.5px}
+.studio{width:min(87%,1180px);margin:0 auto 56px}
+.studio .hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:4%;padding:48px 0}
+.studio h1{font-size:clamp(46px,5.2vw,80px);font-weight:650;line-height:1.12;letter-spacing:-.06em;margin:20px 0}
+.studio b,.studio a:hover{color:var(--vp-c-brand-1)}
+.studio p{color:var(--vp-c-text-2);max-width:26em;margin-bottom:28px;line-height:1.8}
+.studio .cta{border-bottom:1px solid;padding-bottom:4px}
+.studio figure{min-width:0;margin:0}
+.studio canvas{width:100%;height:clamp(340px,34vw,510px);display:block;touch-action:none;cursor:pointer}
+.studio canvas:active{cursor:grabbing}
+.studio .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.studio small{font:13px ui-monospace,monospace;color:var(--vp-c-text-2)}
+
+.studio .row{border-top:1px solid var(--vp-c-divider);padding:22px 0}
+.studio .row small{width:22%}
+.studio .row span{flex:1}
+@media(max-width:760px){.studio .hero{display:block;padding:36px 0}.studio canvas{height:64vw}}
+
+.VPNavBar .VPNavBarSearchButton{
+  background:color-mix(in srgb,currentColor 5%,var(--vp-c-bg));
+  color:var(--vp-c-text-2);
+  border:1px solid color-mix(in srgb,currentColor 12%,transparent);
+  border-radius:10px;
+  height:38px;
+  padding:0 10px;
+  align-self:center;
+  transition:background-color .18s,border-color .18s;
+}
+.VPNavBar .VPNavBarSearchButton:is(:hover,:focus-visible){
+  background:color-mix(in srgb,currentColor 9%,var(--vp-c-bg));
+  border-color:var(--vp-c-divider);
+}
+.VPNavBar .VPNavBarSearchButton .keys{
+  background:transparent;
+  border-color:var(--vp-c-divider);
+  margin-left:8px;
+  border-radius:5px;
+}
+.VPNavBar .VPNavBarSearchButton .text{font-weight:500}

@@ -1,4 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
-import './custom.css'
-
-export default DefaultTheme
+import Studio from './Studio.vue'
+import './style.css'
+export default {
+  extends: DefaultTheme,
+  enhanceApp({app}) { app.component('Studio',Studio) }
+}
