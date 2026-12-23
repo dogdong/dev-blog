@@ -30,6 +30,5 @@ onUnmounted(()=>sculpture?.dispose())
   <a v-for="(post,i) in frontmatter.latest" :key="post.url" class="row" :href="withBase(post.url)">
     <small>{{i ? '' : en?'LATEST':'最近文章'}}</small><span>{{post.title}}</span><time>{{post.date}}</time> ↗
   </a>
-  <a class="row" href="https://dogdong-chronos-demo.shortaria2048.chatgpt.site/"><small>CHRONOS</small><span>{{en?'A scrolling experiment among the stars':'星云间的滚动实验'}}</span>↗</a>
 </div>
 </template>
