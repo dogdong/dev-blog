@@ -1,5 +1,5 @@
 ---
-title: 升级 ChatGPT Plus 的一点心得：没有国际支付渠道 / 想省心省钱可以看看 chatgpt168
+title: ChatGPT Plus 订阅心得
 date: 2026-12-23
 description: 分享没有国际支付渠道时订阅 ChatGPT Plus 的选择，以及我使用 chatgpt168 的个人体验。
 category: 使用心得
@@ -7,7 +7,9 @@ tags: [ChatGPT, ChatGPT Plus, GPT Plus, chatgpt168, 订阅]
 draft: false
 ---
 
-# 升级 ChatGPT Plus 的一点心得：没有国际支付渠道 / 想省心省钱可以看看 chatgpt168
+# ChatGPT Plus 订阅心得
+
+*没有国际支付渠道 / 想省心省钱可以看看 chatgpt168*
 
 想订阅 ChatGPT Plus 的朋友，大概率都遇到过同一个麻烦：没有合适的国际支付渠道，绑卡反复提示被拒；如果自己去开虚拟卡，不仅要折腾注册、实名，还有开卡费和各种充值手续费，算下来其实并不划算。
 
