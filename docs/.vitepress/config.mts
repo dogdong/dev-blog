@@ -11,7 +11,7 @@ function locale(en: boolean) {
   return {
     label: en ? 'English' : '简体中文',
     lang: en ? 'en' : 'zh-CN',
-    title: en ? 'Otto · Studio' : '奥托 · 开发博客',
+    title: en ? 'Otto · yy-otto Studio' : 'Otto（奥托 / yy-otto）· 开发博客',
     themeConfig: {
       nav: ['', 'posts/', 'projects/', 'about'].map((slug,i)=>({text:names[i],link:base+slug})),
       outline: {label:en?'On this page':'本页目录'},
@@ -23,11 +23,11 @@ function locale(en: boolean) {
 }
 export default defineConfig({
   base,
-  description: '奥托的中英双语开发博客，记录移动开发、前端实践、AI 协作和个人作品。',
+  description: 'Otto（奥托，GitHub: yy-otto）的中英双语开发博客，记录移动开发、前端实践、AI 协作和个人作品。',
   head:[
     ['link',{id:'otto-icon',rel:'icon',type:'image/svg+xml',sizes:'any',href:base+'favicon.svg'}],
     ['meta',{name:'theme-color',content:'#171817'}],
-    ['meta',{name:'author',content:'奥托'}],
+    ['meta',{name:'author',content:'Otto（奥托 / yy-otto）'}],
     ['meta',{name:'robots',content:'index,follow,max-image-preview:large'}],
     ['meta',{name:'google-site-verification',content:'z9JO6Sh2EOO_2EVeX74zzQ5Yd1l58uhCm9YWVFtudS0'}]
   ],
@@ -64,10 +64,10 @@ export default defineConfig({
     const enRoute=local==='index.md'
       ? 'en/'
       : 'en/'+local.replace(/\.md$/,'.html')
-    const title=String(pageData.title||pageData.frontmatter.title||(en?'Otto · Studio':'奥托 · 开发博客'))
+    const title=String(pageData.title||pageData.frontmatter.title||(en?'Otto · yy-otto Studio':'Otto（奥托 / yy-otto）· 开发博客'))
     const description=String(pageData.frontmatter.description||
-      (en?'Development notes on mobile apps, front-end practice, AI-assisted work, and personal projects.'
-        :'移动开发、前端实践、AI 协作与个人作品的开发笔记。'))
+      (en?'Otto (yy-otto)’s development notes on mobile apps, front-end practice, AI-assisted work, and personal projects.'
+        :'Otto（奥托，GitHub: yy-otto）的开发笔记：移动开发、前端实践、AI 协作与个人作品。'))
     const article=pageData.frontmatter.article
     const tags=article?.tags||pageData.frontmatter.tags||[]
     const result:any[]=[
@@ -91,7 +91,7 @@ export default defineConfig({
       ['link',{rel:'alternate',hreflang:'x-default',href:origin+zhRoute}],
       ['meta',{property:'og:locale',content:en?'en_US':'zh_CN'}],
       ['meta',{property:'og:type',content:article?'article':'website'}],
-      ['meta',{property:'og:site_name',content:en?'Otto · Studio':'奥托 · 开发博客'}],
+      ['meta',{property:'og:site_name',content:en?'Otto · yy-otto Studio':'Otto（奥托 / yy-otto）· 开发博客'}],
       ['meta',{property:'og:title',content:title}],
       ['meta',{property:'og:description',content:description}],
       ['meta',{property:'og:url',content:url}],
@@ -113,8 +113,8 @@ export default defineConfig({
           dateModified:article.date,
           inLanguage:en?'en':'zh-CN',
           mainEntityOfPage:{'@type':'WebPage','@id':url},
-          author:{'@type':'Person',name:en?'Otto':'奥托'},
-          publisher:{'@type':'Person',name:en?'Otto':'奥托'},
+          author:{'@type':'Person',name:'Otto',alternateName:['奥托','yy-otto'],sameAs:'https://github.com/yy-otto'},
+          publisher:{'@type':'Person',name:'Otto',alternateName:['奥托','yy-otto'],sameAs:'https://github.com/yy-otto'},
           keywords:tags.join(', ')
         })]
       )
@@ -122,10 +122,12 @@ export default defineConfig({
       result.push(['script',{type:'application/ld+json'},JSON.stringify({
         '@context':'https://schema.org',
         '@type':'WebSite',
-        name:en?'Otto · Studio':'奥托 · 开发博客',
+        name:en?'Otto · yy-otto Studio':'Otto（奥托 / yy-otto）· 开发博客',
+        alternateName:['奥托','yy-otto'],
         description,
         inLanguage:en?'en':'zh-CN',
-        url:origin+prefix
+        url:origin+prefix,
+        author:{'@type':'Person',name:'Otto',alternateName:['奥托','yy-otto'],sameAs:'https://github.com/yy-otto'}
       })])
     }
     return result
