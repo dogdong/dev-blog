@@ -9,7 +9,7 @@ const {lang}=useData()
 const icon={idle:'favicon',watch:'otto-watch',wow:'otto-wow',dance:'otto-dance',sleep:'otto-sleep',blink:'otto-sleep'}
 function showIcon(name:string){
   const link=document.getElementById('otto-icon')
-  const href=withBase('/'+name+'.svg')
+  const href=window.location.origin+withBase('/'+name+'.svg')
   if(link && link.getAttribute('href')!==href)link.setAttribute('href',href)
 }
 onMounted(()=>{
