@@ -8,8 +8,8 @@ function normalizeTag(value:unknown){
   return pinnedTags.find(name=>name.toLowerCase()===tag.toLowerCase()) ?? tag
 }
 
-export const base = '/dev-blog/'
-export const origin = 'https://yy-otto.github.io' + base
+export const base = '/'
+export const origin = 'https://blog.chatgpt168.shop/'
 const words = (text:string) => text.match(/[\p{Script=Han}]|[a-zA-Z0-9À-ž]+/gu)?.length ?? 0
 
 export function catalog(root:string) {

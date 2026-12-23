@@ -29,9 +29,25 @@ ${'示例'.repeat(240)}`)
   assert(!read('en/index.html').includes('Fixture4'))
   assert(read('posts/index.html').includes('Fixture1'))
   assert(read('posts/unpaired.html').includes('2 分钟阅读'))
-  assert(read('posts/unpaired.html').includes('href="/dev-blog/en/posts/"'))
+  assert(read('posts/unpaired.html').includes('href="/en/posts/"'))
   assert(!read('posts/unpaired.html').includes('/en/posts/unpaired.html'))
-  assert(read('posts/hello.html').includes('/dev-blog/en/posts/hello.html'))
+  assert(read('posts/hello.html').includes('/en/posts/hello.html'))
+  assert(home.includes('https://blog.chatgpt168.shop/'))
+  for(const file of ['otto-black-v3.png','apple-touch-icon.png']){
+    assert(home.includes('href="/'+file+'?v='))
+    assert(existsSync(join(out,file)))
+  }
+  assert(existsSync(join(out,'favicon.ico')))
+  for(const html of [home,read('en/index.html'),read('posts/hello.html')]){
+    const icons=html.match(/<link [^>]*rel="icon"[^>]*>/g)||[]
+    assert.equal(icons.length,1)
+    assert(icons[0].includes('type="image/png"'))
+    assert(icons[0].includes('href="/otto-black-v3.png?v='))
+  }
+  assert(home.includes('<meta name="google-site-verification" content="vb8JbA0b-9V9bssWtJSsw1QmF5ul9JSY1V34PizZQUk">'))
+  assert(home.includes('<meta name="baidu-site-verification" content="codeva-amGZf285So">'))
+  assert(read('posts/hello.html').includes('https://blog.chatgpt168.shop/posts/hello.html'))
+  assert(read('CNAME').trim()==='blog.chatgpt168.shop')
   assert(read('feed.xml').includes('Fixture4 &amp; test'))
   assert(!read('en/feed.xml').includes('Fixture4'))
   assert(!existsSync(join(out,'posts/draft-check.html')))

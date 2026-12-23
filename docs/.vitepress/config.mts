@@ -1,3 +1,4 @@
+import {iconUrl} from './icons.mts'
 import { fileURLToPath } from 'node:url'
 import { base, catalog, feeds, origin, pinnedTags } from './catalog.mts'
 import { mkdirSync, writeFileSync } from 'node:fs'
@@ -25,11 +26,14 @@ export default defineConfig({
   base,
   description: 'Otto（奥托，GitHub: yy-otto）的中英双语开发博客，记录移动开发、前端实践、AI 协作和个人作品。',
   head:[
-    ['link',{id:'otto-icon',rel:'icon',type:'image/svg+xml',sizes:'any',href:base+'favicon.svg'}],
+    ['link',{rel:'apple-touch-icon',sizes:'180x180',href:iconUrl('apple-touch-icon.png')}],
+    ['link',{rel:'icon',type:'image/png',sizes:'64x64',href:iconUrl('otto-black-v3.png')}],
     ['meta',{name:'theme-color',content:'#171817'}],
     ['meta',{name:'author',content:'Otto（奥托 / yy-otto）'}],
     ['meta',{name:'robots',content:'index,follow,max-image-preview:large'}],
-    ['meta',{name:'google-site-verification',content:'z9JO6Sh2EOO_2EVeX74zzQ5Yd1l58uhCm9YWVFtudS0'}]
+    ['meta',{name:'google-site-verification',content:'z9JO6Sh2EOO_2EVeX74zzQ5Yd1l58uhCm9YWVFtudS0'}],
+    ['meta',{name:'google-site-verification',content:'vb8JbA0b-9V9bssWtJSsw1QmF5ul9JSY1V34PizZQUk'}],
+    ['meta',{name:'baidu-site-verification',content:'codeva-amGZf285So'}]
   ],
   srcExclude:drafts,
   transformPageData(page){
