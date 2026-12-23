@@ -19,7 +19,7 @@ onMounted(()=>{
   </div>
 </template>
 <style scoped>
-.sponsor-rail{position:fixed;left:24px;top:50%;width:150px;transform:translateY(-50%);z-index:5;--travel:clamp(32px,8vh,92px)}
+.sponsor-rail{position:fixed;left:24px;top:50%;width:150px;transform:translateY(-50%);z-index:5;--travel:clamp(48px,12vh,140px)}
 @keyframes drift{
   from{transform:translateY(calc(-50% - var(--travel)))}
   to{transform:translateY(calc(-50% + var(--travel)))}
