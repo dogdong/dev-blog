@@ -13,7 +13,9 @@ export default {
   Layout:{
     setup(){
       const data=useData()
-      const {lang,frontmatter,theme}=data
+      const {lang,frontmatter,theme,page}=data
+      const hasBottomAd=()=>Boolean(frontmatter.value.article)||
+        ['about.md','en/about.md','projects/index.md','en/projects/index.md'].includes(page.value.relativePath)
       // Keep the default language switcher everywhere except individual posts.
       provide(dataSymbol,{...data,theme:computed(()=>{
         const fm=frontmatter.value
@@ -24,7 +26,7 @@ export default {
       return ()=>h(DefaultTheme.Layout,null,{
         'layout-bottom':()=>h(SponsorRail),
         'nav-bar-title-before':()=>h(OttoLogo),
-        'doc-after':()=>frontmatter.value.article?h(SponsorCard):null,
+        'doc-after':()=>hasBottomAd()?h(SponsorCard):null,
         'aside-outline-after':()=>frontmatter.value.article?h(SponsorCard):null,
         'doc-before':()=>{
           const {article:p,translation}=frontmatter.value
