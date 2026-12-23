@@ -24,7 +24,8 @@ onUnmounted(()=>sculpture?.dispose())
       <a class="cta" :href="link('projects/')">{{en?'Explore projects':'看看我的作品'}} ↗</a>
     </div>
     <figure>
-      <canvas ref="canvas" :aria-label="en?'Mechanical keyboard. Click or type to hear a piano note.':'机械键盘，点击或打字可听钢琴声'"></canvas>
+      <canvas ref="canvas" :aria-label="en?'KeyBot on a mechanical keyboard. Click or type to play piano notes. Play several notes to make KeyBot dance.':'KeyBot 和机械键盘。点击或打字弹奏钢琴，连续敲击让机器人跳舞。'"></canvas>
+      <figcaption>{{ en ? "I code by day and play piano by night, all on the same keyboard." : '白天用键盘写代码，晚上用键盘弹钢琴。' }}</figcaption>
     </figure>
   </section>
   <a v-for="(post,i) in frontmatter.latest" :key="post.url" class="row" :href="withBase(post.url)">

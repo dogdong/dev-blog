@@ -1,10 +1,53 @@
+import {addKeyBot} from './KeyBot'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 
+// Rounded cross sections from the skirt to the dish. Use one mesh for each
+// width, with planar UVs so the printed legend follows the sculpted surface.
+function keyProfile(width:number){
+ const coords:number[]=[],uv:number[]=[],indices:number[]=[]
+ const space=width>4
+ const steps=6, count=4*(steps+1)
+ const rings=[
+   [-.27,.055,.09],[-.246,.032,.087],[-.21,.031,.088],
+   [.175,.087,.105],[.221,.096,.109],[.255,.11,.112],
+   [.271,.132,.109],[.275,.15,.103]
+ ]
+ function ring(height:number,inset:number,radius:number,scale=1){
+   const start=coords.length/3
+   for(let corner=0;corner<4;corner++){
+     const cx=(width/2-inset-radius)*(corner===0||corner===3?1:-1)
+     const cz=(.5-inset-radius)*(corner<2?1:-1)
+     for(let j=0;j<=steps;j++){
+       const a=(corner+j/steps)*Math.PI/2
+       const x=scale*(cx+radius*Math.cos(a)),z=scale*(cz+radius*Math.sin(a))
+       const bowl=Math.max(0,1-(x/(width/2-.14))**2)*Math.max(0,1-(z/.36)**2)
+       const y=height+T.MathUtils.smoothstep(height,.15,.26)*(space ? .025 : -.044)*bowl
+       coords.push(x,y,z)
+       uv.push(.5+x/(width-.23),.5-z/.77)
+     }
+   }
+   if(start)for(let j=0;j<count;j++){
+     const a=start+j,b=start+(j+1)%count
+     indices.push(a-count,a,b,b,b-count,a-count)
+   }
+ }
+ for(const [y,inset,r] of rings)ring(y,inset,r)
+ for(const k of [.84,.64,.44,.24,.08])ring(.275,.15,.103,k)
+ const end=coords.length/3-count
+ for(let i=1;i<count-1;i++)indices.push(end,end+i+1,end+i,0,i,i+1)
+ const geometry=new T.BufferGeometry()
+ geometry.setAttribute('position',new T.Float32BufferAttribute(coords,3))
+ geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ geometry.setIndex(indices)
+ geometry.computeVertexNormals()
+ return geometry
+}
+
 export function mount(canvas:HTMLCanvasElement,url:string){
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
- renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+ renderer.setPixelRatio(Math.min(2.5,Math.max(2,devicePixelRatio)))
  const scene=new T.Scene(), camera=new T.OrthographicCamera(-9,9,6,-6,.1,80)
  camera.position.z=30
  const pm=new T.PMREMGenerator(renderer), room=new RoomEnvironment()
@@ -19,31 +62,67 @@ export function mount(canvas:HTMLCanvasElement,url:string){
  scene.add(board,light)
  board.rotation.set(.87,-.24,.16,'ZXY')
  function box(w,h,d,r,color,y,metal=0){
-   const mesh=new T.Mesh(new RoundedBoxGeometry(w,h,d,3,r),new T.MeshStandardMaterial({color,metalness:metal,roughness:.42}))
+   // The plan-view corner radius is independent of each layer's bevel.
+   const bevel=Math.min(r,h*.42)
+   const x=w/2-bevel,z=d/2-bevel,c=.36-bevel
+   const shape=new T.Shape()
+   shape.moveTo(x-c,z)
+   shape.lineTo(-x+c,z);shape.quadraticCurveTo(-x,z,-x,z-c)
+   shape.lineTo(-x,-z+c);shape.quadraticCurveTo(-x,-z,-x+c,-z)
+   shape.lineTo(x-c,-z);shape.quadraticCurveTo(x,-z,x,-z+c)
+   shape.lineTo(x,z-c);shape.quadraticCurveTo(x,z,x-c,z)
+   const geometry=new T.ExtrudeGeometry(shape,{
+     depth:h-2*bevel,bevelThickness:bevel,bevelSize:bevel,bevelSegments:3
+   })
+   geometry.center().rotateX(-Math.PI/2)
+   const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color,metalness:metal,roughness:.42}))
    board.add(mesh)
    mesh.position.y=y
    return mesh
  }
- box(15.65,.52,5.68,.23,0x384150,-.55,.66)
- box(15.76,.11,5.79,.05,0x9ba4af,-.31,.85)
- box(15.8,.48,5.82,.19,0x596679,-.06,.65)
- const plate=box(15.27,.15,5.25,.075,0x222631,.15)
+ // Anodized lower tray, recessed gasket and a polished perimeter chamfer.
+ box(15.62,.42,5.64,.17,0x293347,-.56,.72)
+ box(15.59,.105,5.62,.047,0x101828,-.325,.24)
+ box(15.86,.43,5.87,.135,0x788595,-.092,.76)
+ box(15.78,.104,5.79,.049,0xd3dbe2,.128,.84).material.roughness=.23
+ box(15.64,.09,5.65,.044,0x929ead,.165,.71)
+ box(15.29,.05,5.31,.024,0x141a26,.201,.23)
+ const plate=box(15.27,.15,5.25,.075,0x131822,.153)
  const phase={value:0}
  const rings=Array.from({length:8},()=>new T.Vector3(0,0,-10))
  let nextRing=0
  function backlight(mesh:T.Mesh,base=false){
    const mat=mesh.material as T.MeshStandardMaterial
-   mat.customProgramCacheKey=()=>base?'plate':'cap'
+   mat.customProgramCacheKey=()=>base?'plate':mat.map?'legend':'blank'
    mat.onBeforeCompile=shader=>{
      shader.uniforms.phase=phase
      shader.uniforms.rings={value:rings}
      shader.uniforms.center={value:mesh.position}
      shader.vertexShader='varying vec3 vLocal;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocal=position;')
+     if(!base){
+       if(mat.map)shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+         vec4 ink=texture2D(map,vMapUv);
+         float top=smoothstep(.195,.23,vLocal.y);
+         // Reinforce the thin strokes after mip filtering at small sizes.
+         float weight=smoothstep(.1,.81,ink.a)*top;
+         diffuseColor.rgb=mix(diffuseColor.rgb,ink.rgb,weight);
+       `)
+       shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+         float wall=smoothstep(-.245,.27,vLocal.y);
+         float occlusion=.30+.70*wall;
+         float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
+         vec3 reflected=(outgoingLight-totalEmissiveRadiance)*occlusion;
+         // Keep highlight detail in the ivory caps without dimming the LEDs.
+         reflected/=1.+.34*max(0.,max(reflected.r,max(reflected.g,reflected.b))-.32);
+         outgoingLight=reflected*(.98+.04*grain)+totalEmissiveRadiance;
+         #include <opaque_fragment>
+       `)
+     }
      shader.fragmentShader='varying vec3 vLocal; uniform vec3 center; uniform float phase; uniform vec3 rings[8];\n'+shader.fragmentShader.replace('#include <emissivemap_fragment>',`
        #include <emissivemap_fragment>
        vec3 pt=vLocal+center;
        float wave=0.5+0.5*cos(pt.x*.41+pt.z*.63-phase);
-       float glow=.045+.34*pow(wave,4.)+.76*pow(wave,24.);
+       float glow=.012+.18*pow(wave,5.)+.51*pow(wave,24.);
        vec3 tint=mix(vec3(.09,.28,1.),vec3(.15,.87,1.),wave);
        float ripple=0.;
        for(int i=0;i<8;i++){
@@ -55,8 +134,8 @@ export function mount(canvas:HTMLCanvasElement,url:string){
          ripple+=(crest+.32*echo)*(1.-smoothstep(.18,1.65,age));
        }
        ripple=min(ripple,1.65);
-       totalEmissiveRadiance+=vec3(.08,.78,1.5)*ripple*${base?'2.4':'(.46+.95*(1.-smoothstep(-.18,.25,vLocal.y)))'};
-       totalEmissiveRadiance+=tint*glow*${base?'1.65':'(.035+.62*(1.-smoothstep(-.19,.24,vLocal.y)))'};
+       totalEmissiveRadiance+=vec3(.08,.78,1.5)*ripple*${base?'2.4':'(.31+1.12*(1.-smoothstep(-.18,.22,vLocal.y)))'};
+       totalEmissiveRadiance+=tint*glow*${base?'1.1':'(.004+.54*(1.-smoothstep(-.24,.14,vLocal.y)))'};
      `)
    }
  }
@@ -89,41 +168,48 @@ export function mount(canvas:HTMLCanvasElement,url:string){
    :'ControlLeft MetaLeft AltLeft Space AltRight MetaRight ContextMenu ControlRight'
  ].join(' ').split(' ')
  const keys:T.Mesh[]=[], lookup=new Map<string,T.Mesh>()
+ const profiles=new Map<number,T.BufferGeometry>()
  rows.forEach((row,j)=>{
   let x=-7.5
   for(const token of row.split(' ')){
    const [name,size]=token.split(':'),w=Number(size||1)
    const accent=name==='Esc'||name==='Enter',mod=w>1&&name!=='Space'
-   const cap=box(w-.065,.54,.935,.1,accent?0x547fc1:mod?0x8895a6:0xf3efe3,.53)
+   if(!profiles.has(w))profiles.set(w,keyProfile(w))
+   const material=new T.MeshStandardMaterial({
+     color:accent?0x3d69ba:mod?0x97a3b4:0xd8d7d1,
+     roughness:.74,metalness:0,envMapIntensity:.66
+   })
+   const cap=new T.Mesh(profiles.get(w)!,material)
+   board.add(cap)
    cap.position.set(x+w/2,.53+Math.abs(j-2)*.024,j-2)
    cap.rotation.x=(j-2)*.042
-   const p=cap.geometry.attributes.position
-   for(let k=0;k<p.count;k++){
-     const t=(p.getY(k)+.27)/.54
-     p.setX(k,p.getX(k)*(1-.15*t/w))
-     p.setZ(k,p.getZ(k)*(1-.15*t))
+   if(name==='F'||name==='J'){
+     const bar=new T.Mesh(new RoundedBoxGeometry(.245,.032,.05,2,.015),new T.MeshStandardMaterial({color:0xb8bac1,roughness:.56}))
+     bar.position.set(0,.259,.233)
+     cap.add(bar)
    }
-   cap.geometry.computeVertexNormals()
-   const label=document.createElement('canvas')
-   label.width=Math.round(160*w);label.height=160
-   const ctx=label.getContext('2d')!
-   ctx.fillStyle=accent?'white':'#202937'
-   ctx.font='600 '+(name.length===1?62:42)+'px Arial'
-   ctx.textAlign='center'
-   if(mac && j===4 && name!=='Space'){
-     const symbol={control:'⌃',option:'⌥',command:'⌘'}[name]
-     ctx.font='500 52px system-ui, sans-serif'
-     ctx.fillText(symbol,x<0?label.width-68:68,76)
-     ctx.font='500 33px system-ui, sans-serif'
-     ctx.fillText(name,label.width/2,119,label.width-65)
-   }else if(name!=='Space')ctx.fillText(name,label.width/2,99,label.width-46)
-   const map=new T.CanvasTexture(label)
-   map.colorSpace=T.SRGBColorSpace
-   map.anisotropy=4
-   const decal=new T.Mesh(new T.PlaneGeometry(w-.2,.8),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false}))
-   decal.rotation.x=-Math.PI/2
-   decal.position.y=.272
-   cap.add(decal)
+   if(name!=='Space'){
+    const label=document.createElement('canvas')
+    label.width=Math.round(160*w);label.height=160
+    const ctx=label.getContext('2d')!
+    ctx.fillStyle=accent?'white':'#101929'
+    ctx.font='bold '+(name.length===1?67:44)+'px Arial'
+    ctx.textAlign='center'
+    if(mac && j===4){
+      const symbol={control:'⌃',option:'⌥',command:'⌘'}[name]
+      ctx.font='600 56px system-ui, sans-serif'
+      ctx.fillText(symbol,x<0?label.width-68:68,76)
+      ctx.font='600 39px system-ui, sans-serif'
+      ctx.fillText(name,label.width/2,128,label.width-50)
+    }else{
+      ctx.textBaseline='middle'
+      ctx.fillText(name,label.width/2,84,label.width-44)
+    }
+    const map=new T.CanvasTexture(label)
+    map.colorSpace=T.SRGBColorSpace
+    map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
+    material.map=map
+   }
    backlight(cap)
    const index=keys.length
    keys.push(cap)
@@ -133,6 +219,8 @@ export function mount(canvas:HTMLCanvasElement,url:string){
   }
  })
  // Load the isolated C4 sample once. Each physical position gets its own pitch.
+ const bot=addKeyBot(board)
+ board.position.y=-1.55
  const bytes=fetch(url).then(r=>r.arrayBuffer()).catch(()=>null)
  let context:AudioContext|undefined
  let sample:Promise<AudioBuffer|null>|undefined
@@ -159,7 +247,7 @@ export function mount(canvas:HTMLCanvasElement,url:string){
    frame=0
    if(!visible)return
    const animate=!motion.matches
-   if(animate && now-last<30){draw();return}
+   if(animate && now-last<(bot.moving()?14:30)){draw();return}
    last=now
    if(!animate)rings.forEach(r=>r.z=-10)
    phase.value=animate?now*.00085:0
@@ -171,6 +259,7 @@ export function mount(canvas:HTMLCanvasElement,url:string){
     key.material.emissive.setRGB(.06*depth,.16*depth,.36*depth)
     moving ||= depth>0
    }
+   bot.update(now,animate)
    renderer.render(scene,camera)
    if(moving||animate)frame=requestAnimationFrame(render)
  }
@@ -180,6 +269,7 @@ export function mount(canvas:HTMLCanvasElement,url:string){
    const now=performance.now()
    key.userData.until=now+160
    if(!motion.matches){
+     bot.hit(now)
      rings[nextRing].set(key.position.x,key.position.z,now*.00085)
      nextRing=(nextRing+1)%rings.length
    }
@@ -201,7 +291,10 @@ export function mount(canvas:HTMLCanvasElement,url:string){
   ray.setFromCamera(new T.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),camera)
   tap(ray.intersectObjects(keys,false)[0]?.object as T.Mesh)
  },options)
+ canvas.addEventListener('pointerleave',()=>bot.look(0,0),options)
  canvas.addEventListener('pointermove',e=>{
+   const bounds=canvas.getBoundingClientRect()
+   bot.look(2*(e.clientX-bounds.left)/bounds.width-1,2*(e.clientY-bounds.top)/bounds.height-.65)
    if(!start||!canvas.hasPointerCapture(e.pointerId))return
    board.rotation.y=T.MathUtils.clamp(board.rotation.y+(e.clientX-start[0])*.006,-.45,.45)
    board.rotation.x=T.MathUtils.clamp(board.rotation.x+(e.clientY-start[1])*.006,.45,1.45)
@@ -260,7 +353,7 @@ export function mount(canvas:HTMLCanvasElement,url:string){
   const w=canvas.clientWidth,h=canvas.clientHeight
   if(!w||!h)return
   renderer.setSize(w,h,false)
-  const a=Math.max(8.85,5.5*w/h)
+  const a=Math.max(8.85,7.65*w/h)
   camera.right=a;camera.left=-a;camera.top=a*h/w;camera.bottom=-camera.top
   camera.updateProjectionMatrix()
   draw()
