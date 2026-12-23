@@ -65,9 +65,10 @@ html.dark{--vp-c-bg:#171817;--vp-c-brand-1:#a7beef}
   .studio{max-width:calc(100% - 384px)}
 }
 
-.VPDoc:has(.page-bottom-ad){display:flex;flex-direction:column;min-height:calc(100vh - var(--vp-nav-height) - var(--vp-layout-top-height,0px));padding-bottom:0}
+.VPDoc:has(.page-bottom-ad){box-sizing:border-box;display:flex;flex-direction:column;min-height:calc(100vh - var(--vp-nav-height) - var(--vp-layout-top-height,0px));padding-bottom:50px}
 .VPDoc:has(.page-bottom-ad)>.container{flex:1}
 .VPDoc:has(.page-bottom-ad) .content{display:flex;flex:1;flex-direction:column;padding-bottom:0}
 .VPDoc:has(.page-bottom-ad) .content-container{display:flex;flex:1;flex-direction:column}
 .VPDoc:has(.page-bottom-ad) .page-bottom-ad{margin-top:auto;padding-top:32px}
 .VPDoc:has(.page-bottom-ad) .page-bottom-ad .promo{margin:0}
+.VPDoc:has(.page-bottom-ad--wide) .page-bottom-ad{width:min(880px,calc(100vw - 48px));align-self:center}
