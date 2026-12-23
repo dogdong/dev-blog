@@ -26,9 +26,7 @@ export default {
       return ()=>h(DefaultTheme.Layout,null,{
         'layout-bottom':()=>h(SponsorRail),
         'nav-bar-title-before':()=>h(OttoLogo),
-        'doc-after':()=>hasBottomAd()?h('div',{
-          class:['page-bottom-ad',['about.md','en/about.md'].includes(page.value.relativePath)&&'page-bottom-ad--wide']
-        },[h(SponsorCard)]):null,
+        'doc-after':()=>hasBottomAd()?h('div',{class:'page-bottom-ad'},[h(SponsorCard)]):null,
         'aside-outline-after':()=>frontmatter.value.article?h(SponsorCard):null,
         'doc-before':()=>{
           const {article:p,translation}=frontmatter.value

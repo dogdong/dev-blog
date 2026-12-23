@@ -39,7 +39,7 @@ const archive=computed(()=>months.value.map(date=>({
         <button v-for="t in p.tags" :key="t" @click="tag=t">#{{t}}</button>
       </article>
     </section>
-    <SponsorCard />
+    <div class="page-bottom-ad"><SponsorCard /></div>
   </main>
 </template>
 <style scoped>
