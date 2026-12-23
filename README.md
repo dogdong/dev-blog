@@ -1,6 +1,6 @@
-# dogdong · 开发博客
+# 开发博客
 
-[主站](https://dogdong.github.io/dev-blog/) · [英文版](https://dogdong.github.io/dev-blog/en/)
+[主站](https://yy-otto.github.io/dev-blog/) · [英文版](https://yy-otto.github.io/dev-blog/en/)
 
 使用 Node.js 24、pnpm 11。在仓库根目录执行 `pnpm install --frozen-lockfile` 安装依赖。
 
@@ -57,4 +57,4 @@ git commit -m "发布 Swift 并发实践"
 git push origin main
 ```
 
-[中文 RSS](https://dogdong.github.io/dev-blog/feed.xml) · [English RSS](https://dogdong.github.io/dev-blog/en/feed.xml)
+[中文 RSS](https://yy-otto.github.io/dev-blog/feed.xml) · [English RSS](https://yy-otto.github.io/dev-blog/en/feed.xml)
