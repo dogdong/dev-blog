@@ -60,3 +60,7 @@ html.dark{--vp-c-bg:#171817;--vp-c-brand-1:#a7beef}
 .post-meta{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
 .post-meta a{color:var(--vp-c-brand-1)}
 @media(max-width:600px){.studio .row time{display:none}}
+
+@media(min-width:1360px) and (min-height:540px){
+  .studio{max-width:calc(100% - 384px)}
+}

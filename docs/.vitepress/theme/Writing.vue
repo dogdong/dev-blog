@@ -1,5 +1,6 @@
 <script setup>
 import FilterMenu from './FilterMenu.vue'
+import SponsorCard from './SponsorCard.vue'
 import {computed,ref,watch} from 'vue'
 import {useData,withBase} from 'vitepress'
 const {lang,frontmatter}=useData()
@@ -38,6 +39,7 @@ const archive=computed(()=>months.value.map(date=>({
         <button v-for="t in p.tags" :key="t" @click="tag=t">#{{t}}</button>
       </article>
     </section>
+    <SponsorCard />
   </main>
 </template>
 <style scoped>

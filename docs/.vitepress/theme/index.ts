@@ -1,3 +1,5 @@
+import SponsorRail from './SponsorRail.vue'
+import SponsorCard from './SponsorCard.vue'
 import DefaultTheme from 'vitepress/theme'
 import {computed, h, provide} from 'vue'
 import {dataSymbol, useData, withBase} from 'vitepress'
@@ -20,7 +22,9 @@ export default {
         return {...theme.value,i18nRouting:()=>fm.translation||fallback}
       })})
       return ()=>h(DefaultTheme.Layout,null,{
+        'layout-bottom':()=>h(SponsorRail),
         'nav-bar-title-before':()=>h(OttoLogo),
+        'doc-after':()=>frontmatter.value.article?h(SponsorCard):null,
         'doc-before':()=>{
           const {article:p,translation}=frontmatter.value
           if(!p)return null
