@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import {computed} from 'vue'
 import {useData} from 'vitepress'
-defineProps<{floating?:boolean}>()
+defineProps<{floating?:boolean;footer?:boolean}>()
 const {lang}=useData()
 const en=computed(()=>lang.value==='en')
 const domain='chatgpt168.shop'
 </script>
 
 <template>
-  <aside class="promo" :class="{compact:floating}" :aria-label="en?'Advertisement':'广告'">
+  <aside class="promo" :class="{compact:floating,footer}" :aria-label="en?'Advertisement':'广告'">
     <a :href="'https://'+domain+'/'" target="_blank" rel="sponsored noopener noreferrer">
       <svg viewBox="0 0 88 88" aria-hidden="true">
 <g transform="rotate(-10 44 44)"><rect x="9" y="17" width="67" height="57" rx="14" fill="#617eb4"/><rect x="9" y="12" width="67" height="55" rx="14" fill="#a8c8ff"/><rect x="14" y="15" width="57" height="46" rx="11" fill="#d7e8ff"/><rect x="20" y="21" width="45" height="34" rx="10" fill="#111c30"/><path fill="#46edff" d="M26 38h4v-4h4v4h4v4h-4v-4h-4v4h-4zm21 0h4v-4h4v4h4v4h-4v-4h-4v4h-4zM39 45h7v3h-7z"/></g><path d="M71 1Q73 13 84 14Q73 16 71 27Q69 16 58 14Q69 12 71 1" fill="#5189fc"/></svg>
@@ -28,6 +28,8 @@ const domain='chatgpt168.shop'
 .dark .promo{--panel:#212325;--line:#363a40;--muted:#acb1bc;--btn:#303947}
 .promo a{display:flex;align-items:center;gap:23px;width:100%;box-sizing:border-box;padding:23px 28px;border:1px solid var(--line);background:var(--panel);border-radius:16px;color:var(--vp-c-text-1);text-decoration:none;transition:border-color .2s}
 .promo a:is(:hover,:focus-visible){border-color:var(--vp-c-brand-1)}
+.footer a,.footer a:is(:hover,:focus-visible){border:0;border-radius:0;background:transparent;box-shadow:none}
+.footer a{padding:20px 8px}
 .promo svg{width:78px;flex:none}
 .promo span{font-size:12px;letter-spacing:.5px;color:var(--muted)}
 .promo strong{display:block;font-size:21px;line-height:1.3;margin:4px 0;font-weight:640}

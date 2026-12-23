@@ -26,7 +26,7 @@ export default {
       return ()=>h(DefaultTheme.Layout,null,{
         'layout-bottom':()=>h(SponsorRail),
         'nav-bar-title-before':()=>h(OttoLogo),
-        'doc-after':()=>hasBottomAd()?h('div',{class:'page-bottom-ad'},[h(SponsorCard)]):null,
+        'doc-after':()=>hasBottomAd()?h('footer',{class:'page-bottom-ad'},[h(SponsorCard,{footer:true})]):null,
         'aside-outline-after':()=>frontmatter.value.article?h(SponsorCard):null,
         'doc-before':()=>{
           const {article:p,translation}=frontmatter.value

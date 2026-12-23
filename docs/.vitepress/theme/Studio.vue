@@ -32,6 +32,6 @@ onUnmounted(()=>sculpture?.dispose())
   <a v-for="(post,i) in frontmatter.latest" :key="post.url" class="row" :href="withBase(post.url)">
     <small>{{i ? '' : en?'LATEST':'最近文章'}}</small><span>{{post.title}}</span><time>{{post.date}}</time> ↗
   </a>
-  <div class="page-bottom-ad"><SponsorCard /></div>
+  <footer class="page-bottom-ad"><SponsorCard footer /></footer>
 </div>
 </template>
