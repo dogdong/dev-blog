@@ -25,7 +25,7 @@ export default defineConfig({
   base,
   description: '奥托的中英双语开发博客，记录移动开发、前端实践、AI 协作和个人作品。',
   head:[
-    ['link',{id:'otto-icon',rel:'icon',type:'image/svg+xml',sizes:'any',href:origin+'favicon.svg'}],
+    ['link',{id:'otto-icon',rel:'icon',type:'image/svg+xml',sizes:'any',href:base+'favicon-light.svg'}],
     ['meta',{name:'theme-color',content:'#171817'}],
     ['meta',{name:'author',content:'奥托'}],
     ['meta',{name:'robots',content:'index,follow,max-image-preview:large'}],

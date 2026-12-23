@@ -33,7 +33,11 @@ ${'示例'.repeat(240)}`)
   assert(!read('posts/unpaired.html').includes('/en/posts/unpaired.html'))
   assert(read('posts/hello.html').includes('/en/posts/hello.html'))
   assert(home.includes('https://blog.chatgpt168.shop/'))
-  assert(home.includes('href="https://blog.chatgpt168.shop/favicon.svg"'))
+  assert(home.includes('href="/favicon-light.svg"'))
+  for(const name of ['favicon','otto-watch','otto-wow','otto-dance','otto-sleep']){
+    assert(existsSync(join(out,name+'-light.svg')))
+    assert(existsSync(join(out,name+'-dark.svg')))
+  }
   assert(home.includes('<meta name="google-site-verification" content="vb8JbA0b-9V9bssWtJSsw1QmF5ul9JSY1V34PizZQUk">'))
   assert(home.includes('<meta name="baidu-site-verification" content="codeva-amGZf285So">'))
   assert(read('posts/hello.html').includes('https://blog.chatgpt168.shop/posts/hello.html'))

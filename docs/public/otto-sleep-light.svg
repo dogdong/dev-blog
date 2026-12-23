@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32">
-  <style>@media(prefers-color-scheme:dark){.rim{fill:#f4f4f0}}</style>
-  <rect class="rim" width="16" height="16" rx="6" fill="#0b101b"/>
+  <rect width="16" height="16" rx="6" fill="#0b101b"/>
   <rect x="1.5" y="1.5" width="13" height="13" rx="4.5" fill="#0c192a"/>
   <path fill="#65bdca" d="M3 7h2v2h-2ZM5 7h2v2h-2ZM7 7h2v2h-2ZM9 7h2v2h-2ZM11 7h2v2h-2Z"/>
 </svg>
