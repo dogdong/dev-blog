@@ -1,16 +1,72 @@
-# 开发博客
+<div align="center">
+  <a href="https://yy-otto.github.io/dev-blog/" target="_blank">
+    <img src="./docs/public/otto-dance.svg" width="140" alt="Otto Logo">
+  </a>
 
-[主站](https://yy-otto.github.io/dev-blog/) · [英文版](https://yy-otto.github.io/dev-blog/en/)
+# 奥托的开发博客
 
-使用 Node.js 24、pnpm 11。在仓库根目录执行 `pnpm install --frozen-lockfile` 安装依赖。
+记录移动开发、前端实践、AI 协作与个人作品的中英双语博客。
+
+[![中文站点](https://img.shields.io/badge/中文站点-访%20问-4F46E5?style=for-the-badge&logo=github&logoColor=white)](https://yy-otto.github.io/dev-blog/)
+[![English](https://img.shields.io/badge/English-Visit-2563EB?style=for-the-badge&logo=googletranslate&logoColor=white)](https://yy-otto.github.io/dev-blog/en/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yy-otto/dev-blog)
+
+![VitePress](https://img.shields.io/badge/VitePress-646CFF?style=flat-square&logo=vitepress&logoColor=white)
+![Vue](https://img.shields.io/badge/Vue-3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-11-F69220?style=flat-square&logo=pnpm&logoColor=white)
+
+</div>
+
+## 功能特性
+
+- **中英双语**：中文与英文独立文章目录，支持语言切换和同名文章配对。
+- **文章归档**：按年月归档，支持分类、标签和日期筛选。
+- **草稿隔离**：草稿不会进入站点、搜索或 RSS，构建前即可切换发布状态。
+- **RSS 订阅**：自动生成中英文 RSS，每种语言独立输出。
+- **本地搜索**：内置 VitePress 本地全文搜索。
+- **交互首页**：使用 Vue 和 Three.js 展示可敲击、可发声的机械键盘。
+- **阅读体验**：支持深浅色模式、目录、阅读时长和本地站内搜索。
+- **自动部署**：推送到 `main` 分支后，由 GitHub Actions 自动构建并发布到 GitHub Pages。
+
+## 技术栈
+
+- [VitePress 2](https://vitepress.dev/)：静态站点与文档主题
+- [Vue 3](https://vuejs.org/)：交互组件
+- [Three.js](https://threejs.org/)：首页键盘与动画
+- [TypeScript](https://www.typescriptlang.org/)：站点配置和构建脚本
+- [pnpm](https://pnpm.io/)：依赖管理与脚本执行
+- [GitHub Actions](https://github.com/features/actions) / [GitHub Pages](https://pages.github.com/)：构建与部署
+
+## 本地开发
+
+环境要求：Node.js 24、pnpm 11。
+
+```bash
+git clone https://github.com/yy-otto/dev-blog.git
+cd dev-blog
+pnpm install --frozen-lockfile
+pnpm docs:dev
+```
+
+本地开发服务器默认运行在 `http://localhost:5173/dev-blog/`。
 
 ## 写文章
 
-```sh
+通过脚本创建一篇中文草稿：
+
+```bash
 pnpm post swift-concurrency "Swift 并发实践"
 ```
 
-打开生成的 `docs/posts/swift-concurrency.md`，补充摘要、分类、标签和正文。也可以直接手写 Markdown。
+创建英文草稿：
+
+```bash
+pnpm post swift-concurrency "Swift concurrency" en
+```
+
+脚本会生成 `docs/posts/swift-concurrency.md` 或 `docs/en/posts/swift-concurrency.md`。文章也可以直接手写。
 
 ```markdown
 ---
@@ -27,34 +83,55 @@ draft: true
 正文写在这里。
 ```
 
-- 发布前将日期改为实际发布日期，设为 `draft: false`。未来日期只影响排序，不会延迟发布。
-- 草稿不生成页面，也不进入列表、搜索和 RSS。公开仓库中提交的源文件仍然公开，私密草稿请留在本地。放在 `docs/public` 的文件始终公开。
-- 日期格式为 YYYY-MM-DD。标题可以取自正文的一级标题。摘要、分类和标签可选。
-- 图片可放在 `docs/public/images/`，正文用 `![说明](/images/example.png)`。
-- 翻译可用 `pnpm post swift-concurrency "Swift concurrency" en` 创建。同名文件自动配对，翻译需自行撰写。没有译文时切换语言进入另一语言的文章列表。
-- 首页显示当前语言最新三篇，文章页按月份归档，支持分类和标签筛选。阅读时间按中文每分钟 350 字、英文 220 词估算。
+- 发布前将 `draft` 改为 `false`，并将 `date` 设为实际发布日期。
+- 日期格式必须为 `YYYY-MM-DD`；未来日期只影响排序，不会延迟发布。
+- 摘要、分类和标签可选，未填写分类时分别使用「随笔」或 `Notes`。
+- 图片放在 `docs/public/images/`，在正文中使用 `![说明](/images/example.png)`。
+- 中英文文章使用相同的相对路径时会自动配对；缺少译文时切换语言会回到对应语言的文章列表。
+- 草稿不生成页面，也不会进入文章列表、搜索和 RSS。公开仓库中的草稿源文件仍然可见，请勿提交包含敏感信息的草稿。
 
-## 预览与发布
+## 构建与测试
 
-```sh
-pnpm docs:dev
-```
-
-开发预览会跳过草稿。要预览某篇草稿，先在本地改成 false，预览后按需改回。新增、删除文章或更改文章头部信息后重启开发服务以刷新目录。
-
-```sh
+```bash
 pnpm docs:build
 pnpm docs:preview
+pnpm test:blog
 ```
 
-构建后可预览完整站点和 RSS。执行 `pnpm test:blog` 会在临时目录检查排序、草稿隔离、双语跳转和 RSS。
+`pnpm docs:preview` 可预览完整构建；`pnpm test:blog` 会在临时目录检查文章排序、草稿隔离、中英双语跳转和 RSS 输出。
 
-只提交准备发布的文件。推送到 main 后 GitHub Actions 自动发布。
+新增、删除文章或修改文章头部信息后，请重启开发服务以刷新目录。
 
-```sh
-git add docs/posts/swift-concurrency.md
-git commit -m "发布 Swift 并发实践"
-git push origin main
+## 部署
+
+推送到 `main` 分支后，[Deploy VitePress to GitHub Pages](.github/workflows/deploy.yml) 工作流会：
+
+1. 安装 Node.js 24 和 pnpm 11。
+2. 安装锁定版本的依赖。
+3. 构建 VitePress 站点。
+4. 发布到 GitHub Pages。
+
+也可以在仓库的 **Actions** 页面手动运行部署工作流。
+
+## 项目结构
+
+```text
+docs/
+├── posts/                 中文文章
+├── en/posts/              英文文章
+├── public/                图片、音频和公开资源
+└── .vitepress/
+    ├── config.mts         站点配置与本地化
+    ├── catalog.mts        文章目录与 RSS
+    └── theme/             Vue 组件与 Three.js 动画
+scripts/
+├── new-post.mjs           创建文章草稿
+└── test-blog.mjs          构建与行为测试
+.github/workflows/
+└── deploy.yml             GitHub Pages 部署
 ```
 
-[中文 RSS](https://yy-otto.github.io/dev-blog/feed.xml) · [English RSS](https://yy-otto.github.io/dev-blog/en/feed.xml)
+## 订阅
+
+- [中文 RSS](https://yy-otto.github.io/dev-blog/feed.xml)
+- [English RSS](https://yy-otto.github.io/dev-blog/en/feed.xml)
