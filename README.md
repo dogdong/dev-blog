@@ -1,6 +1,9 @@
 <div align="center">
   <a href="https://blog.chatgpt168.shop/" target="_blank">
-    <img src="./docs/public/otto-dance.svg" width="140" alt="Otto Logo">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./.github/otto-dark.svg">
+      <img src="./.github/otto-light.svg" width="212" alt="OTTO">
+    </picture>
   </a>
 
 # 奥托的开发博客

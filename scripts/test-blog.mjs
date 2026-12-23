@@ -33,7 +33,10 @@ ${'示例'.repeat(240)}`)
   assert(!read('posts/unpaired.html').includes('/en/posts/unpaired.html'))
   assert(read('posts/hello.html').includes('/en/posts/hello.html'))
   assert(home.includes('https://blog.chatgpt168.shop/'))
-  assert(home.includes('href="/favicon-light.svg"'))
+  for(const file of ['favicon-light.svg','favicon.ico','apple-touch-icon.png']){
+    assert(home.includes('href="/'+file+'?v='))
+    assert(existsSync(join(out,file)))
+  }
   for(const name of ['favicon','otto-watch','otto-wow','otto-dance','otto-sleep']){
     assert(existsSync(join(out,name+'-light.svg')))
     assert(existsSync(join(out,name+'-dark.svg')))

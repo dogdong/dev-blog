@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {iconUrl} from '../icons.mts'
 import {onMounted,onUnmounted,watch} from 'vue'
 import {useData,withBase} from 'vitepress'
 import {eyes} from './eyes'
@@ -9,7 +10,7 @@ const {lang,isDark}=useData()
 const icon={idle:'favicon',watch:'otto-watch',wow:'otto-wow',dance:'otto-dance',sleep:'otto-sleep',blink:'otto-sleep'}
 function showIcon(name:string,dark:boolean){
   const link=document.getElementById('otto-icon')
-  const href=withBase('/'+name+'-'+(dark?'dark':'light')+'.svg')
+  const href=withBase(iconUrl(name+'-'+(dark?'dark':'light')+'.svg'))
   if(link && link.getAttribute('href')!==href)link.setAttribute('href',href)
 }
 onMounted(()=>{
