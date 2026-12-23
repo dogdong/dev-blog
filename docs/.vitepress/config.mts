@@ -28,7 +28,8 @@ export default defineConfig({
     ['link',{id:'otto-icon',rel:'icon',type:'image/svg+xml',sizes:'any',href:base+'favicon.svg'}],
     ['meta',{name:'theme-color',content:'#171817'}],
     ['meta',{name:'author',content:'奥托'}],
-    ['meta',{name:'robots',content:'index,follow,max-image-preview:large'}]
+    ['meta',{name:'robots',content:'index,follow,max-image-preview:large'}],
+    ['meta',{name:'google-site-verification',content:'z9JO6Sh2EOO_2EVeX74zzQ5Yd1l58uhCm9YWVFtudS0'}]
   ],
   srcExclude:drafts,
   transformPageData(page){
