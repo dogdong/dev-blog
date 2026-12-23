@@ -17,7 +17,10 @@ importers:
     devDependencies:
       vitepress:
         specifier: 2.0.0-alpha.21
-        version: 2.0.0-alpha.21(postcss@8.5.35)
+        version: 2.0.0-alpha.21(postcss@8.5.35)(yaml@2.9.1)
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
 
 packages:
 
@@ -649,6 +652,11 @@ packages:
       typescript:
         optional: true
 
+  yaml@2.9.1:
+    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
+    engines: {node: '>= 14.6'}
+    hasBin: true
+
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
@@ -803,10 +811,10 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vitejs/plugin-vue@6.1.2(vite@8.4.5)(vue@3.5.48)':
+  '@vitejs/plugin-vue@6.1.2(vite@8.4.5(yaml@2.9.1))(vue@3.5.48)':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
-      vite: 8.4.5
+      vite: 8.4.5(yaml@2.9.1)
       vue: 3.5.48
 
   '@vue/compiler-core@3.5.48':
@@ -1163,7 +1171,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite@8.4.5:
+  vite@8.4.5(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -1173,8 +1181,9 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
+      yaml: 2.9.1
 
-  vitepress@2.0.0-alpha.21(postcss@8.5.35):
+  vitepress@2.0.0-alpha.21(postcss@8.5.35)(yaml@2.9.1):
     dependencies:
       '@docsearch/css': 4.7.1
       '@docsearch/js': 4.7.1
@@ -1182,7 +1191,7 @@ snapshots:
       '@iconify-json/simple-icons': 1.2.107
       '@shikijs/transformers': 4.7.0
       '@types/markdown-it': 14.2.0
-      '@vitejs/plugin-vue': 6.1.2(vite@8.4.5)(vue@3.5.48)
+      '@vitejs/plugin-vue': 6.1.2(vite@8.4.5(yaml@2.9.1))(vue@3.5.48)
       '@vue/devtools-api': 8.2.1
       '@vue/shared': 3.5.48
       '@vueuse/core': 15.1.0(vue@3.5.48)
@@ -1191,7 +1200,7 @@ snapshots:
       mark.js: 8.11.1
       minisearch: 7.2.0
       shiki: 4.7.0
-      vite: 8.4.5
+      vite: 8.4.5(yaml@2.9.1)
       vue: 3.5.48
     optionalDependencies:
       postcss: 8.5.35
@@ -1228,5 +1237,7 @@ snapshots:
       '@vue/runtime-dom': 3.5.48
       '@vue/server-renderer': 3.5.48
       '@vue/shared': 3.5.48
+
+  yaml@2.9.1: {}
 
   zwitch@2.0.4: {}

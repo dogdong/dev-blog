@@ -10,6 +10,8 @@ html.dark{--vp-c-bg:#171817;--vp-c-brand-1:#a7beef}
 .studio figure{min-width:0;margin:0}
 .studio canvas{width:100%;height:clamp(340px,34vw,510px);display:block;touch-action:none;cursor:pointer}
 .studio canvas:active{cursor:grabbing}
+.studio figure,.studio canvas{-webkit-tap-highlight-color:transparent}
+.studio canvas:is(:active,:focus,:focus-visible){outline:none;border:0;box-shadow:none}
 .studio .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .studio small{font:13px ui-monospace,monospace;color:var(--vp-c-text-2)}
 
@@ -39,3 +41,7 @@ html.dark{--vp-c-bg:#171817;--vp-c-brand-1:#a7beef}
   border-radius:5px;
 }
 .VPNavBar .VPNavBarSearchButton .text{font-weight:500}
+.studio .row time,.post-meta{color:var(--vp-c-text-2);font-size:13px}
+.post-meta{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.post-meta a{color:var(--vp-c-brand-1)}
+@media(max-width:600px){.studio .row time{display:none}}

@@ -1,5 +1,6 @@
-# Writing
+---
+layout: page
+title: Writing
+---
 
-## Site journal
-
-[Where my development notes begin](./hello.md)
+<Writing />

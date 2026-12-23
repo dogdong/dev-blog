@@ -1,7 +1,7 @@
 <script setup>
 import {ref, onMounted, onUnmounted, computed} from 'vue'
 import {useData, withBase} from 'vitepress'
-const {lang}=useData()
+const {lang,frontmatter}=useData()
 const en=computed(()=>lang.value==='en')
 const link=path=>withBase((en.value?'/en/':'/')+path)
 const canvas=ref(null)
@@ -24,10 +24,12 @@ onUnmounted(()=>sculpture?.dispose())
       <a class="cta" :href="link('projects/')">{{en?'Explore projects':'看看我的作品'}} ↗</a>
     </div>
     <figure>
-      <canvas ref="canvas" tabindex="0" :aria-label="en?'Mechanical keyboard. Click or type to hear a piano note.':'机械键盘，点击或打字可听钢琴声'"></canvas>
+      <canvas ref="canvas" :aria-label="en?'Mechanical keyboard. Click or type to hear a piano note.':'机械键盘，点击或打字可听钢琴声'"></canvas>
     </figure>
   </section>
-  <a class="row" :href="link('posts/hello.html')"><small>{{en?'WRITING':'最近文章'}}</small><span>{{en?'Where my development notes begin':'从这里开始：我的开发笔记'}}</span>↗</a>
+  <a v-for="(post,i) in frontmatter.latest" :key="post.url" class="row" :href="withBase(post.url)">
+    <small>{{i ? '' : en?'LATEST':'最近文章'}}</small><span>{{post.title}}</span><time>{{post.date}}</time> ↗
+  </a>
   <a class="row" href="https://dogdong-chronos-demo.shortaria2048.chatgpt.site/"><small>CHRONOS</small><span>{{en?'A scrolling experiment among the stars':'星云间的滚动实验'}}</span>↗</a>
 </div>
 </template>

@@ -1,3 +1,11 @@
+---
+title: Where my development notes begin
+description: What I write about and how I document my projects.
+category: Site journal
+tags: [Blog, Development]
+date: 2026-12-23
+---
+
 # Where my development notes begin
 
 This is where I collect my projects and write about building software.

@@ -1,4 +1,8 @@
+import { fileURLToPath } from 'node:url'
+import { base, catalog, feeds } from './catalog.mts'
 import { defineConfig } from 'vitepress'
+const root=fileURLToPath(new URL('../',import.meta.url))
+const {posts,drafts}=catalog(root)
 function locale(en: boolean) {
   const base = en ? '/en/' : '/'
   const names = en ? ['Home','Writing','Projects','About'] : ['首页','文章','作品','关于']
@@ -16,7 +20,28 @@ function locale(en: boolean) {
   }
 }
 export default defineConfig({
-  base:'/dev-blog/',
+  base,
+  srcExclude:drafts,
+  transformPageData(page){
+    const path=page.relativePath
+    const prefix=path.startsWith('en/')?'en/':''
+    const other=prefix?'':'en/'
+    const local=path.slice(prefix.length)
+    const fm=page.frontmatter
+    const list=posts.filter(p=>p.path.startsWith(prefix+'posts/'))
+    if(local==='index.md')fm.latest=list.slice(0,3)
+    if(local==='posts/index.md')fm.writing=list
+    const post=list.find(p=>p.path===path)
+    if(post){
+      fm.article=post
+      fm.translation=posts.find(p=>p.path===other+local)?.url
+    }
+  },
+  transformHead({pageData}){
+    const prefix=pageData.relativePath.startsWith('en/')?'en/':''
+    return [['link',{rel:'alternate',type:'application/rss+xml',title:'dogdong RSS',href:base+prefix+'feed.xml'}]]
+  },
+  buildEnd({outDir}){feeds(outDir,posts)},
   locales:{root:locale(false),en:locale(true)},
   themeConfig:{
     siteTitle:'dogdong.',

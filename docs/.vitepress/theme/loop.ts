@@ -189,7 +189,12 @@ export function mount(canvas:HTMLCanvasElement,url:string){
  const ray=new T.Raycaster()
  let start
  const ctrl=new AbortController(), options={signal:ctrl.signal}
+ let playing=false
+ window.addEventListener('pointerdown',e=>{playing=e.target===canvas},{...options,capture:true})
+ window.addEventListener('blur',()=>{playing=false},options)
  canvas.addEventListener('pointerdown',e=>{
+  if(document.activeElement instanceof HTMLElement)document.activeElement.blur()
+  if(e.cancelable)e.preventDefault()
   canvas.setPointerCapture(e.pointerId)
   start=[e.clientX,e.clientY]
   const r=canvas.getBoundingClientRect()
@@ -231,6 +236,15 @@ export function mount(canvas:HTMLCanvasElement,url:string){
    }
    if(e.type==='keyup' && (!meta||heldMeta.delete(code)))return
    if(document.querySelector('dialog[open],.VPLocalSearchBox')||(e.target as Element)?.closest?.('input,textarea,[contenteditable]'))return
+   if(code==='Escape')playing=false
+   if(code==='Tab'){
+     if(!playing||e.shiftKey||e.ctrlKey||e.metaKey||e.altKey){
+       playing=false
+       return
+     }
+     e.preventDefault()
+   }
+   if(code==='Space' && playing && !e.metaKey && !e.ctrlKey && !e.altKey)e.preventDefault()
    if(e.type==='keydown'){
      if(meta){
        if(e.repeat && heldMeta.has(code))return
@@ -238,7 +252,6 @@ export function mount(canvas:HTMLCanvasElement,url:string){
      }else if(e.repeat)return
    }
    if((e.metaKey||e.ctrlKey||e.altKey)&&! /^(Meta|Control|Alt)/.test(code))return
-   if(e.code==='Space'&&e.target===canvas)e.preventDefault()
    tap(lookup.get(code))
  }
  window.addEventListener('keydown',handleKey,capture)
