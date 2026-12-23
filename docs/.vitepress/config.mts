@@ -30,6 +30,7 @@ export default defineConfig({
     ['meta',{name:'author',content:'奥托'}],
     ['meta',{name:'robots',content:'index,follow,max-image-preview:large'}],
     ['meta',{name:'google-site-verification',content:'z9JO6Sh2EOO_2EVeX74zzQ5Yd1l58uhCm9YWVFtudS0'}],
+    ['meta',{name:'google-site-verification',content:'vb8JbA0b-9V9bssWtJSsw1QmF5ul9JSY1V34PizZQUk'}],
     ['meta',{name:'baidu-site-verification',content:'codeva-amGZf285So'}]
   ],
   srcExclude:drafts,
