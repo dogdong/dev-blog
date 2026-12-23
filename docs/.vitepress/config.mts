@@ -26,9 +26,8 @@ export default defineConfig({
   base,
   description: '奥托的中英双语开发博客，记录移动开发、前端实践、AI 协作和个人作品。',
   head:[
-    ['link',{rel:'icon',type:'image/x-icon',sizes:'16x16 32x32 48x48',href:iconUrl('favicon.ico')}],
     ['link',{rel:'apple-touch-icon',sizes:'180x180',href:iconUrl('apple-touch-icon.png')}],
-    ['link',{id:'otto-icon',rel:'icon',type:'image/svg+xml',sizes:'any',href:iconUrl('favicon-light.svg')}],
+    ['link',{rel:'icon',type:'image/png',sizes:'64x64',href:iconUrl('otto-black-v3.png')}],
     ['meta',{name:'theme-color',content:'#171817'}],
     ['meta',{name:'author',content:'奥托'}],
     ['meta',{name:'robots',content:'index,follow,max-image-preview:large'}],

@@ -1,22 +1,7 @@
 <script setup lang="ts">
-import {iconUrl} from '../icons.mts'
-import {onMounted,onUnmounted,watch} from 'vue'
-import {useData,withBase} from 'vitepress'
+import {useData} from 'vitepress'
 import {eyes} from './eyes'
-const {lang,isDark}=useData()
-
-// Keep a static smile in the initial HTML. Only change files on expression
-// changes, never on individual animation frames or gaze coordinates.
-const icon={idle:'favicon',watch:'otto-watch',wow:'otto-wow',dance:'otto-dance',sleep:'otto-sleep',blink:'otto-sleep'}
-function showIcon(name:string,dark:boolean){
-  const link=document.getElementById('otto-icon')
-  const href=withBase(iconUrl(name+'-'+(dark?'dark':'light')+'.svg'))
-  if(link && link.getAttribute('href')!==href)link.setAttribute('href',href)
-}
-onMounted(()=>{
-  watch(()=>[icon[eyes.value.mood],isDark.value] as const,([name,dark])=>showIcon(name,dark),{immediate:true})
-})
-onUnmounted(()=>showIcon(icon.idle,isDark.value))
+const {lang}=useData()
 </script>
 
 <template>

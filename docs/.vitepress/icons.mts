@@ -1,1 +1,1 @@
-export const iconUrl = (file: string) => '/' + file + '?v=2'
+export const iconUrl = (file: string) => '/' + file + '?v=3'

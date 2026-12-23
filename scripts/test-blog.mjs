@@ -33,13 +33,16 @@ ${'示例'.repeat(240)}`)
   assert(!read('posts/unpaired.html').includes('/en/posts/unpaired.html'))
   assert(read('posts/hello.html').includes('/en/posts/hello.html'))
   assert(home.includes('https://blog.chatgpt168.shop/'))
-  for(const file of ['favicon-light.svg','favicon.ico','apple-touch-icon.png']){
+  for(const file of ['otto-black-v3.png','apple-touch-icon.png']){
     assert(home.includes('href="/'+file+'?v='))
     assert(existsSync(join(out,file)))
   }
-  for(const name of ['favicon','otto-watch','otto-wow','otto-dance','otto-sleep']){
-    assert(existsSync(join(out,name+'-light.svg')))
-    assert(existsSync(join(out,name+'-dark.svg')))
+  assert(existsSync(join(out,'favicon.ico')))
+  for(const html of [home,read('en/index.html'),read('posts/hello.html')]){
+    const icons=html.match(/<link [^>]*rel="icon"[^>]*>/g)||[]
+    assert.equal(icons.length,1)
+    assert(icons[0].includes('type="image/png"'))
+    assert(icons[0].includes('href="/otto-black-v3.png?v='))
   }
   assert(home.includes('<meta name="google-site-verification" content="vb8JbA0b-9V9bssWtJSsw1QmF5ul9JSY1V34PizZQUk">'))
   assert(home.includes('<meta name="baidu-site-verification" content="codeva-amGZf285So">'))
