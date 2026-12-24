@@ -45,7 +45,7 @@ function keyProfile(width:number){
  return geometry
 }
 
-export function mount(canvas:HTMLCanvasElement,url:string,onReady?:()=>void){
+export function mount(canvas:HTMLCanvasElement,url:string,onReady?:()=>void,onStrike?:(code:string)=>void){
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
  const compact=matchMedia('(max-width: 760px)').matches
  renderer.setPixelRatio(Math.min(2.5,Math.max(2,devicePixelRatio)))
@@ -214,7 +214,7 @@ export function mount(canvas:HTMLCanvasElement,url:string,onReady?:()=>void){
    backlight(cap)
    const index=keys.length
    keys.push(cap)
-   cap.userData={base:cap.position.y,w,until:0,rate:2**((index-36)/12)}
+   cap.userData={code:codes[index],base:cap.position.y,w,until:0,rate:2**((index-36)/12)}
    lookup.set(codes[index],cap)
    x+=w
   }
@@ -274,6 +274,7 @@ export function mount(canvas:HTMLCanvasElement,url:string,onReady?:()=>void){
    const now=performance.now()
    key.userData.until=now+160
    if(!motion.matches){
+     onStrike?.(key.userData.code)
      bot.hit(now)
      rings[nextRing].set(key.position.x,key.position.z,now*.00085)
      nextRing=(nextRing+1)%rings.length

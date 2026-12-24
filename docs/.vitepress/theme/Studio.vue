@@ -3,6 +3,7 @@ import {ref, onMounted, onUnmounted, computed} from 'vue'
 import {useData, withBase} from 'vitepress'
 import tools from './tools/catalog.json'
 import sites from './resources/sites.json'
+import MetalGreeting from './components/MetalGreeting.vue'
 import ToolIcon from './tools/ToolIcon.vue'
 import ResourceIcon from './resources/ResourceIcon.vue'
 const {lang,frontmatter}=useData()
@@ -10,6 +11,7 @@ const en=computed(()=>lang.value==='en')
 const link=path=>withBase((en.value?'/en/':'/')+path)
 const canvas=ref(null)
 const ready=ref(false)
+const heading=ref(null)
 let sculpture
 const featuredTools=tools.filter(tool=>['json','timestamp','image','base64','qr'].includes(tool.id))
 const resourceNames=['ChatGPT','Claude','GitHub','Figma','Apple Developer','MDN Web Docs']
@@ -27,7 +29,7 @@ onMounted(async()=>{
     // Let the browser paint the poster before setting up WebGL on the main thread.
     await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
     if(!canvas.value)return
-    sculpture=mount(canvas.value,withBase('/piano.wav'),()=>{ready.value=true})
+    sculpture=mount(canvas.value,withBase('/piano.wav'),()=>{ready.value=true},code=>heading.value?.pulse(code))
   }catch(error){
     console.warn('Keyboard preview only',error)
   }
@@ -39,7 +41,7 @@ onUnmounted(()=>sculpture?.dispose())
   <section id="home-hero" class="hero">
     <div class="hero-copy">
       <small class="eyebrow"><b>●</b> OTTO / {{en?'INDEPENDENT DEVELOPER':'INDEPENDENT DEVELOPER'}}</small>
-      <h1>Hello World</h1>
+      <MetalGreeting ref="heading" />
       <p>Stay hungry. Stay foolish.</p>
       <div class="hero-actions">
         <a class="key-cta" href="#toolbox">{{en?'Explore the toolbox':'探索工具箱'}} <span>↗</span></a>
