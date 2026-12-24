@@ -1,3 +1,4 @@
+import tools from './theme/tools/catalog.json' with { type: 'json' }
 import {iconUrl} from './icons.mts'
 import { fileURLToPath } from 'node:url'
 import { base, catalog, feeds, origin, pinnedTags } from './catalog.mts'
@@ -8,13 +9,13 @@ const root=fileURLToPath(new URL('../',import.meta.url))
 const {posts,drafts}=catalog(root)
 function locale(en: boolean) {
   const base = en ? '/en/' : '/'
-  const names = en ? ['Home','Writing','Projects','About'] : ['首页','文章','作品','关于']
+  const names = en ? ['Home','Writing','Tools','Projects','About'] : ['首页','文章','工具箱','作品','关于']
   return {
     label: en ? 'English' : '简体中文',
     lang: en ? 'en' : 'zh-CN',
     title: en ? 'Otto · yy-otto Studio' : 'Otto（奥托 / yy-otto）· 开发博客',
     themeConfig: {
-      nav: ['', 'posts/', 'projects/', 'about'].map((slug,i)=>({text:names[i],link:base+slug})),
+      nav: ['', 'posts/', 'tools/', 'projects/', 'about'].map((slug,i)=>({text:names[i],link:base+slug})),
       outline: {label:en?'On this page':'本页目录'},
       returnToTopLabel: en?'Back to top':'回到顶部',
       darkModeSwitchLabel: en?'Appearance':'外观',
@@ -142,6 +143,10 @@ export default defineConfig({
       '', 'posts/', 'projects/', 'about/',
       'en/', 'en/posts/', 'en/projects/', 'en/about/'
     ])
+    for(const prefix of ['', 'en/']){
+      routes.add(prefix+'tools/')
+      for(const tool of tools)routes.add(prefix+'tools/'+tool.id+'.html')
+    }
     for(const post of posts)routes.add(post.url.slice(1).replace(/\.html$/,'.html'))
     const urls=[...routes].map(route=>origin+route)
     mkdirSync(outDir,{recursive:true})

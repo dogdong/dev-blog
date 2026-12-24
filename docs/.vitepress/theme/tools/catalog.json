@@ -1,0 +1,171 @@
+[
+  {
+    "id": "json",
+    "icon": "{ }",
+    "title": [
+      "JSON 格式化",
+      "JSON formatter"
+    ],
+    "description": [
+      "校验、缩进或压缩 JSON，保留长数字的精度。",
+      "Validate, format or minify JSON without rounding large numbers."
+    ],
+    "category": "format"
+  },
+  {
+    "id": "timestamp",
+    "icon": "clock",
+    "title": [
+      "时间戳转换",
+      "Unix timestamp"
+    ],
+    "description": [
+      "在秒、毫秒和日期之间转换，查看本地时间与 UTC。",
+      "Convert seconds or milliseconds to local time and UTC, and back."
+    ],
+    "category": "format"
+  },
+  {
+    "id": "crypto",
+    "icon": "lock",
+    "title": [
+      "加密与解密",
+      "Text encryption"
+    ],
+    "description": [
+      "使用密码加密或解密文本，支持 AES-GCM 和 CryptoJS 兼容格式。",
+      "Encrypt and decrypt text with AES-GCM or a legacy CryptoJS format."
+    ],
+    "category": "encoding"
+  },
+  {
+    "id": "hash",
+    "icon": "#",
+    "title": [
+      "散列与哈希",
+      "Hash calculator"
+    ],
+    "description": [
+      "计算文本或文件的 SHA-256、SHA-512、MD5 等摘要。",
+      "Calculate SHA-256, SHA-512, MD5 and other digests for text or files."
+    ],
+    "category": "encoding"
+  },
+  {
+    "id": "base64",
+    "icon": "64",
+    "title": [
+      "Base64 编解码",
+      "Base64 converter"
+    ],
+    "description": [
+      "转换 UTF-8 文本，支持中文、Emoji 和 Base64URL。",
+      "Encode or decode UTF-8 text, emoji and URL-safe Base64."
+    ],
+    "category": "encoding"
+  },
+  {
+    "id": "url",
+    "icon": "link",
+    "title": [
+      "URL 编解码",
+      "URL encoder & decoder"
+    ],
+    "description": [
+      "对单个参数或完整网址进行百分号编码与解码。",
+      "Percent-encode or decode a parameter or an entire URL."
+    ],
+    "category": "encoding"
+  },
+  {
+    "id": "image",
+    "icon": "image",
+    "title": [
+      "图片压缩",
+      "Image compressor"
+    ],
+    "description": [
+      "调整尺寸和画质，比较 JPEG 或 WebP 的文件大小。",
+      "Resize images and compare file sizes in JPEG or WebP."
+    ],
+    "category": "image"
+  },
+  {
+    "id": "image64",
+    "icon": "img64",
+    "title": [
+      "图片与 Base64",
+      "Image to Base64"
+    ],
+    "description": [
+      "在图片、Base64 和 Data URI 之间转换，支持预览和下载。",
+      "Convert images to Base64 or data URIs, preview and save decoded images."
+    ],
+    "category": "image"
+  },
+  {
+    "id": "qr",
+    "icon": "qr",
+    "title": [
+      "二维码生成",
+      "QR code generator"
+    ],
+    "description": [
+      "将文字或链接转成二维码，下载高清 PNG。",
+      "Create a QR code from text or a link and save it as a PNG."
+    ],
+    "category": "image"
+  },
+  {
+    "id": "app-icon",
+    "icon": "app",
+    "title": [
+      "App 图标生成",
+      "App icon generator"
+    ],
+    "description": [
+      "从一张方形图片生成多尺寸 iOS 图标，打包下载。",
+      "Turn a square image into an iOS app icon set and download a ZIP."
+    ],
+    "category": "image"
+  },
+  {
+    "id": "diff",
+    "icon": "±",
+    "title": [
+      "文本对比",
+      "Text diff"
+    ],
+    "description": [
+      "逐行对比两段文本，标出新增和删除的内容。",
+      "Compare two texts line by line and highlight changes."
+    ],
+    "category": "dev"
+  },
+  {
+    "id": "uuid",
+    "icon": "ID",
+    "title": [
+      "UUID 生成器",
+      "UUID generator"
+    ],
+    "description": [
+      "批量生成 UUID v4，切换大小写和连字符。",
+      "Generate UUID v4 values with optional capitals and hyphens."
+    ],
+    "category": "dev"
+  },
+  {
+    "id": "regex",
+    "icon": ".*",
+    "title": [
+      "正则表达式测试",
+      "Regex tester"
+    ],
+    "description": [
+      "实时高亮匹配文本，查看捕获组和匹配位置。",
+      "Highlight matches and inspect capture groups and positions."
+    ],
+    "category": "dev"
+  }
+]
