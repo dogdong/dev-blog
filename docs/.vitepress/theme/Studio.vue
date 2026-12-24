@@ -39,9 +39,8 @@ onUnmounted(()=>sculpture?.dispose())
   <section id="home-hero" class="hero">
     <div class="hero-copy">
       <small class="eyebrow"><b>●</b> OTTO / {{en?'INDEPENDENT DEVELOPER':'INDEPENDENT DEVELOPER'}}</small>
-      <h1 v-if="en">I build things<br>with code<span>.</span></h1>
-      <h1 v-else>Hello World</h1>
-      <p>{{en?'An independent developer who loves technology, design, and making useful things.':'记录思想，持续构建。'}}</p>
+      <h1>Hello World</h1>
+      <p>{{en?'Writing down my thoughts. Always building.':'记录思想，持续构建。'}}</p>
       <div class="hero-actions">
         <a class="key-cta" href="#toolbox">{{en?'Explore the toolbox':'探索工具箱'}} <span>↗</span></a>
         <a class="text-cta" href="https://github.com/yy-otto" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
