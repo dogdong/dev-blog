@@ -26,13 +26,10 @@ function scrollToTop(){
 .copyright{margin:0}
 .footer-links{display:flex;align-items:center;gap:12px}
 .my-footer a,.my-footer button{color:var(--vp-c-text-2);cursor:pointer;pointer-events:auto;text-decoration:none}
-.my-footer button{display:flex;align-items:center;padding:0;border:0;background:none;font:inherit}
+.my-footer button{display:flex;align-items:center;padding:0;border:0;background:none;font:inherit;filter:grayscale(100%);opacity:.75;transition:all .2s ease}
+.my-footer button:hover{filter:grayscale(0%);opacity:1;transform:translateY(-2px)}
 .footer-links a{white-space:nowrap}
 .my-footer a:hover,.my-footer a:focus-visible,.my-footer button:hover,.my-footer button:focus-visible{color:var(--vp-c-brand-1)}
-@media(prefers-reduced-motion:no-preference){
-  .my-footer button:hover{animation:footer-bob .6s ease-in-out infinite alternate}
-  @keyframes footer-bob{to{transform:translateY(-3px)}}
-}
 @media(max-width:640px){
   .footer-inner{flex-direction:column;gap:6px;padding:16px 20px;text-align:center}
   .footer-links{flex-wrap:wrap;justify-content:center;gap:4px 12px}
