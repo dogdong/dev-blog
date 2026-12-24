@@ -1,4 +1,5 @@
 <script setup>
+import ToolSelect from './ToolSelect.vue'
 import {ref,computed,watch,onUnmounted} from 'vue'
 const props=defineProps({tool:String,en:Boolean})
 const tr=(zh,en)=>props.en?en:zh
@@ -140,7 +141,8 @@ async function processImage(ticket){
       <div v-if="tool==='qr'">
         <label>{{tr('文字或网址','Text or URL')}}<textarea v-model="content" placeholder="https://blog.chatgpt168.shop/" maxlength="5000"></textarea></label>
         <div class="controls">
-          <select v-model="size" :aria-label="tr('尺寸','Size')"><option v-for="n in [256,512,1024]" :key="n" :value="n">{{n}} px</option></select>
+          <ToolSelect v-model="size" :label="tr('尺寸','Size')"
+          :items="[256,512,1024].map(n=>[n,n+' px'])" />
           <button :disabled="busy||!content" @click="run(generate)">{{tr('生成二维码','Generate QR code')}}</button>
         </div>
       </div>
@@ -154,8 +156,10 @@ async function processImage(ticket){
         <p v-if="icon">{{tr('正方形，至少 1024 × 1024。透明区域将填充为白色。','Square, at least 1024 × 1024. Transparency is filled with white.')}}</p>
         <template v-else>
           <div class="controls">
-            <select v-model="format" :aria-label="tr('格式','Format')"><option value="webp">WebP</option><option value="jpeg">JPEG</option></select>
-            <label>{{tr('最长边','Longest side')}} <select v-model="limit"><option v-for="n in [800,1280,1920,2560,4096]" :key="n" :value="n">{{n}} px</option></select></label>
+            <ToolSelect v-model="format" :label="tr('格式','Format')"
+          :items="[['webp','WebP'],['jpeg','JPEG']]" />
+            <label>{{tr('最长边','Longest side')}} <ToolSelect v-model="limit" :label="tr('最长边','Longest side')"
+          :items="[800,1280,1920,2560,4096].map(n=>[n,n+' px'])" /></label>
           </div>
           <label class="controls">{{tr('画质','Quality')}} <input type="range" min="10" max="100" v-model="quality">{{quality}}%</label>
           <p v-if="format==='jpeg'">{{tr('透明区域将填充为白色。','Transparency is filled with white.')}}</p>
@@ -180,8 +184,8 @@ async function processImage(ticket){
 textarea,.drop,.preview{display:flex;width:100%;padding:18px;border:1px solid var(--border);background:var(--paper);border-radius:15px}
 textarea{margin-top:8px;min-height:230px;resize:vertical;font:14px/1.65 var(--vp-font-family-mono);color:inherit}
 .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0}
-select,button,a{padding:9px 14px;border-radius:9px;font:inherit;cursor:pointer}
-select,.plain{background:var(--surface);color:inherit;appearance:auto}
+button,a{padding:9px 14px;border-radius:9px;font:inherit;cursor:pointer}
+.plain{background:var(--surface);color:inherit;appearance:auto}
 button,a{background:var(--brand);color:var(--vp-c-bg)}
 button:disabled{opacity:.5;cursor:default}
 input{accent-color:var(--brand)}

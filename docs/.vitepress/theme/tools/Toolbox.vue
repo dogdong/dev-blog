@@ -1,4 +1,5 @@
 <script setup>
+import ToolSelect from './ToolSelect.vue'
 import {computed,ref,onMounted,onUnmounted,watch} from 'vue'
 import {useData,withBase} from 'vitepress'
 import {defineAsyncComponent} from 'vue'
@@ -149,18 +150,16 @@ onUnmounted(()=>clearTimeout(timeout))
       <div class="panes">
         <form @submit.prevent="changeTime(false)">
           <div class="bar"><label for="unix">{{tr('时间戳','Timestamp')}}</label>
-            <select v-model="unit" :aria-label="tr('单位','Unit')" @change="date && setDate(date)">
-              <option value="s">{{tr('秒','Seconds')}}</option><option value="ms">{{tr('毫秒','Milliseconds')}}</option>
-            </select>
+            <ToolSelect v-model="unit" :label="tr('单位','Unit')" @change="date && setDate(date)"
+          :items="[['s',tr('秒','Seconds')],['ms',tr('毫秒','Milliseconds')]]" />
           </div>
           <input id="unix" v-model="stamp" inputmode="numeric" @input="date=null;error=''">
           <div class="actions"><button class="primary">{{tr('转为日期','To date')}}</button><button type="button" @click="now">{{tr('当前时间','Use now')}}</button></div>
         </form>
         <form @submit.prevent="changeTime(true)">
           <div class="bar"><label for="wall">{{tr('日期与时间','Date and time')}}</label>
-            <select v-model="utc" :aria-label="tr('时区','Time zone')" @change="date && setDate(date)">
-              <option :value="false">{{tr('本地','Local')}}</option><option :value="true">UTC</option>
-            </select>
+            <ToolSelect v-model="utc" :label="tr('时区','Time zone')" @change="date && setDate(date)"
+          :items="[[false,tr('本地','Local')],[true,'UTC']]" />
           </div>
           <input id="wall" type="datetime-local" step="0.001" v-model="wall" @input="date=null;error=''">
           <div class="actions"><button class="primary">{{tr('转为时间戳','To timestamp')}}</button></div>
@@ -175,10 +174,8 @@ onUnmounted(()=>clearTimeout(timeout))
       <div class="actions">
         <button class="primary" :disabled="!src" @click="convert(isJSON?'format':'encode')">{{isJSON?tr('校验并格式化','Validate & format'):tr('编码','Encode')}}</button>
         <button :disabled="!src" @click="convert(isJSON?'min':'decode')">{{isJSON?tr('压缩','Minify'):tr('解码','Decode')}}</button>
-        <select v-model="option" :aria-label="tr('转换选项','Options')">
-          <option :value="false">{{isJSON?tr('2 空格','2 spaces'):tool==='url'?tr('单个参数','Component'):'Base64'}}</option>
-          <option :value="true">{{isJSON?tr('4 空格','4 spaces'):tool==='url'?tr('完整网址','Full URL'):'Base64URL'}}</option>
-        </select>
+        <ToolSelect v-model="option" :label="tr('转换选项','Options')"
+          :items="[[false,isJSON?tr('2 空格','2 spaces'):tool==='url'?tr('单个参数','Component'):'Base64'],[true,isJSON?tr('4 空格','4 spaces'):tool==='url'?tr('完整网址','Full URL'):'Base64URL']]" />
       </div>
       <div class="panes">
         <div class="panel">

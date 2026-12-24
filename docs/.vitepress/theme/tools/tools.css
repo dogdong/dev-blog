@@ -40,9 +40,8 @@ h2{font-size:21px;font-weight:650;line-height:1.4;margin:23px 0 6px}
 .cards p{font-size:14px}
 .actions,.bar,.result{display:flex;gap:12px;align-items:center;font-size:14px}
 .actions{margin-top:28px;flex-wrap:wrap;gap:8px}
-button,select{font:inherit;cursor:pointer;padding:6px 0}
-select,.actions button{background:var(--surface);border-radius:9px;padding:9px 15px;color:inherit}
-select{appearance:auto;max-width:100%;border:1px solid var(--border)}
+button{font:inherit;cursor:pointer;padding:6px 0}
+.actions button{background:var(--surface);border-radius:9px;padding:9px 15px;color:inherit}
 .actions .primary{background:var(--brand);color:var(--vp-c-bg)}
 button:disabled{opacity:.48;cursor:default}
 button:enabled:hover,.back:hover{text-decoration:underline}
@@ -51,7 +50,7 @@ label{margin-right:auto;font-weight:600}
 textarea,input,code{font:14px/1.7 var(--vp-font-family-mono);color:inherit}
 textarea,input{display:block;width:100%;padding:18px;outline-offset:-2px}
 textarea{min-height:310px;resize:vertical;border-radius:0 0 18px 18px}
-textarea:focus,input:not([type=search]):focus,select:focus-visible,button:focus-visible{outline:2px solid var(--brand)}
+textarea:focus,input:not([type=search]):focus,button:focus-visible{outline:2px solid var(--brand)}
 form{min-width:0;margin-top:12px}
 form .actions{margin:0;padding:0 18px 18px}
 .result{padding:12px 0;border-bottom:1px solid var(--border)}
@@ -67,7 +66,7 @@ form .actions{margin:0;padding:0 18px 18px}
  .cards b{right:20px;top:20px}
  h2{margin-top:14px}
  textarea{min-height:166px}
- .actions button,select{padding:8px 10px}
+ .actions button{padding:8px 10px}
  .result{flex-wrap:wrap;gap:2px}
  .result code{order:3;width:100%;overflow-wrap:anywhere}
  .result span{width:auto}

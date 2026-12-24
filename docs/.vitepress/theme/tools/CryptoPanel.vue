@@ -1,4 +1,5 @@
 <script setup>
+import ToolSelect from './ToolSelect.vue'
 import {computed,ref,watch,onUnmounted} from 'vue'
 import {legacy,hashes,transform,digest,imageData,parseImage} from './crypto.mjs'
 const props=defineProps({tool:String,en:Boolean})
@@ -74,15 +75,8 @@ async function copy(){
   <section class="crypto-panel">
     <div class="options">
       <label v-if="cipher||hash">{{tr('算法','Algorithm')}}
-        <select v-model="algorithm">
-          <template v-if="cipher">
-            <option value="AES-GCM">AES-256-GCM</option>
-            <optgroup :label="tr('CryptoJS 旧格式','CryptoJS legacy')">
-              <option v-for="item in legacy" :key="item" :value="item">{{item}} · CryptoJS</option>
-            </optgroup>
-          </template>
-          <option v-else v-for="item in hashes" :key="item">{{item}}</option>
-        </select>
+        <ToolSelect v-model="algorithm" :label="tr('算法','Algorithm')"
+          :items="cipher ? [['AES-GCM','AES-256-GCM'],...legacy.map(v=>[v,v])] : hashes.map(v=>[v,v])" />
       </label>
       <div v-if="cipher" class="secret">
         <input v-model="password" :type="visible?'text':'password'" autocomplete="off" spellcheck="false" :aria-label="tr('密码','Password')" :placeholder="tr('输入密码','Enter password')">
