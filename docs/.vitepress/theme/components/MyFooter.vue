@@ -1,9 +1,17 @@
 <script setup lang="ts">
-import {useData,withBase} from 'vitepress'
+import {computed} from 'vue'
+import {useData,useRoute,withBase} from 'vitepress'
 
 const year=new Date().getFullYear()
-const {lang}=useData()
-const isEnglish=lang.value==='en'
+const {lang,site}=useData()
+const route=useRoute()
+const isEnglish=computed(()=>{
+  const base=site.value.base
+  const path=base!=='/'&&route.path.startsWith(base)
+    ?'/'+route.path.slice(base.length)
+    :route.path
+  return path.startsWith('/en/')||lang.value.toLowerCase().startsWith('en')
+})
 function scrollToTop(){
   window.scrollTo({top:0,behavior:'smooth'})
 }
@@ -28,8 +36,7 @@ function scrollToTop(){
 .copyright{margin:0}
 .footer-links{display:flex;align-items:center;gap:12px}
 .my-footer a,.my-footer button{color:var(--vp-c-text-2);cursor:pointer;pointer-events:auto;text-decoration:none}
-.my-footer button{display:flex;align-items:center;padding:0;border:0;background:none;font:inherit;filter:grayscale(100%);opacity:.75;transition:all .2s ease}
-.my-footer button:hover{filter:grayscale(0%);opacity:1;transform:translateY(-2px)}
+.my-footer button{display:inline-flex;align-items:center;appearance:none;-webkit-appearance:none;background:transparent;border:0;padding:0;margin:0;font:inherit;line-height:inherit;letter-spacing:inherit;outline:none}
 .footer-links a{white-space:nowrap}
 .my-footer a:hover,.my-footer a:focus-visible,.my-footer button:hover,.my-footer button:focus-visible{color:var(--vp-c-brand-1)}
 @media(max-width:640px){
