@@ -23,8 +23,7 @@ const matches=computed(()=>{
 </script>
 <template>
   <main class="toolbox">
-    <div class="kicker">OTTO / RESOURCES</div>
-    <h1>{{tr('开发者导航','Developer Resources')}}</h1>
+    <SectionTitle section="resources" />
     <p>{{tr('从画原型到查文档，收集开发过程中常用的网站。','A collection of sites for designing, building and shipping software.')}}</p>
     <div class="filters">
       <label class="search">

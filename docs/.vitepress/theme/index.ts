@@ -1,3 +1,4 @@
+import SectionTitle from './components/SectionTitle.vue'
 import SponsorRail from './SponsorRail.vue'
 import SponsorCard from './SponsorCard.vue'
 import MyFooter from './components/MyFooter.vue'
@@ -23,7 +24,7 @@ export default {
         return {...theme.value,i18nRouting:()=>fm.translation||fallback}
       })})
       return ()=>h(DefaultTheme.Layout,null,{
-        'layout-bottom':()=>[h(SponsorRail),h(MyFooter)],
+        'layout-bottom':()=>[h(SponsorRail),h('div',{class:'mobile-sponsor'},[h(SponsorCard)]),h(MyFooter)],
         'nav-bar-title-before':()=>h(OttoLogo),
         'aside-outline-after':()=>frontmatter.value.article?h(SponsorCard):null,
         'doc-before':()=>{
@@ -39,5 +40,5 @@ export default {
       })
     }
   },
-  enhanceApp({app}) { app.component('Studio',Studio).component('Writing',Writing) }
+  enhanceApp({app}) { app.component('SectionTitle',SectionTitle).component('Studio',Studio).component('Writing',Writing) }
 }

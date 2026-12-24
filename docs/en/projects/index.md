@@ -1,4 +1,12 @@
-# Projects
+---
+layout: page
+title: Projects
+---
+
+<main class="section-page">
+<SectionTitle section="projects" />
+
+<div class="vp-doc">
 
 ## Loop
 
@@ -11,3 +19,6 @@
 ## Development blog
 
 A personal VitePress site for projects and [development notes](../posts/).
+
+</div>
+</main>

@@ -9,13 +9,13 @@ const root=fileURLToPath(new URL('../',import.meta.url))
 const {posts,drafts}=catalog(root)
 function locale(en: boolean) {
   const base = en ? '/en/' : '/'
-  const names = en ? ['Home','Writing','Tools','Resources','Projects','About'] : ['首页','文章','工具箱','导航','作品','关于']
+  const names = en ? ['Home','Resources','Tools','Writing','Projects','About'] : ['首页','导航','工具','文章','作品','关于']
   return {
     label: en ? 'English' : '简体中文',
     lang: en ? 'en' : 'zh-CN',
     title: en ? 'Otto · yy-otto Studio' : 'Otto（奥托 / yy-otto）· 开发博客',
     themeConfig: {
-      nav: ['', 'posts/', 'tools/', 'resources/', 'projects/', 'about'].map((slug,i)=>({text:names[i],link:base+slug})),
+      nav: ['', 'resources/', 'tools/', 'posts/', 'projects/', 'about.html'].map((slug,i)=>({text:names[i],link:base+slug})),
       outline: {label:en?'On this page':'本页目录'},
       returnToTopLabel: en?'Back to top':'回到顶部',
       darkModeSwitchLabel: en?'Appearance':'外观',

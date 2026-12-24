@@ -17,7 +17,7 @@ const archive=computed(()=>months.value.map(date=>({
 </script>
 <template>
   <main class="writing">
-    <header><h1>{{en?'Writing':'文章'}}</h1>
+    <header><SectionTitle section="writing" />
       <a :href="withBase(en?'/en/feed.xml':'/feed.xml')">{{en?'RSS feed':'订阅 RSS'}} ↗</a>
     </header>
     <div class="filters">
@@ -41,11 +41,10 @@ const archive=computed(()=>months.value.map(date=>({
   </main>
 </template>
 <style scoped>
-.writing{width:min(87%,800px);margin:clamp(36px,6vw,80px) auto 96px}
+.writing{width:min(88%,960px);margin:clamp(40px,6vw,80px) auto 96px}
 header,.filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header{justify-content:space-between}
 header a,button{color:var(--vp-c-brand-1);font-size:14px}
-h1{font-size:38px;font-weight:650;line-height:1.3;letter-spacing:-.04em}
 .filters{margin:22px 0 32px;gap:4px 26px}
 section{display:grid;grid-template-columns:115px 1fr;border-top:1px solid var(--vp-c-divider)}
 h2,small{font:13px ui-monospace,monospace;color:var(--vp-c-text-2)}
@@ -57,4 +56,5 @@ a:hover h3,button:hover{color:var(--vp-c-brand-1);text-decoration:underline}
 p{color:var(--vp-c-text-2);margin:6px 0 12px;font-size:15px}
 article button{margin-left:12px;font-size:13px}
 @media(max-width:620px){section{display:block}.filters{gap:4px 16px}h2{padding-top:20px}article{padding:12px 0 20px}}
+@media(max-width:720px){.writing{width:90%}}
 </style>

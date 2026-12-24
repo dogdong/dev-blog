@@ -45,13 +45,14 @@ function keyProfile(width:number){
  return geometry
 }
 
-export function mount(canvas:HTMLCanvasElement,url:string){
+export function mount(canvas:HTMLCanvasElement,url:string,onReady?:()=>void){
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+ const compact=matchMedia('(max-width: 760px)').matches
  renderer.setPixelRatio(Math.min(2.5,Math.max(2,devicePixelRatio)))
  const scene=new T.Scene(), camera=new T.OrthographicCamera(-9,9,6,-6,.1,80)
  camera.position.z=30
  const pm=new T.PMREMGenerator(renderer), room=new RoomEnvironment()
- const env=pm.fromScene(room,.04)
+ const env=pm.fromScene(room,.04,.1,100,{size:compact?128:256})
  scene.environment=env.texture
  scene.environmentIntensity=.56
  room.dispose()
@@ -239,13 +240,13 @@ export function mount(canvas:HTMLCanvasElement,url:string){
  }
  let frame=0
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
- let visible=false, last=0
+ let visible=false, sized=false, last=0
  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;draw()})
  observer.observe(canvas)
  motion.addEventListener('change',draw)
  function render(now:number){
    frame=0
-   if(!visible)return
+   if(!visible||!sized)return
    const animate=!motion.matches
    if(animate && now-last<(bot.moving()?14:30)){draw();return}
    last=now
@@ -261,6 +262,10 @@ export function mount(canvas:HTMLCanvasElement,url:string){
    }
    bot.update(now,animate)
    renderer.render(scene,camera)
+   if(onReady && canvas.width>0 && canvas.height>0){
+     onReady()
+     onReady=undefined
+   }
    if(moving||animate)frame=requestAnimationFrame(render)
  }
  function draw(){if(!frame)frame=requestAnimationFrame(render)}
@@ -353,6 +358,7 @@ export function mount(canvas:HTMLCanvasElement,url:string){
   const w=canvas.clientWidth,h=canvas.clientHeight
   if(!w||!h)return
   renderer.setSize(w,h,false)
+  sized=true
   const a=Math.max(8.85,7.65*w/h)
   camera.right=a;camera.left=-a;camera.top=a*h/w;camera.bottom=-camera.top
   camera.updateProjectionMatrix()

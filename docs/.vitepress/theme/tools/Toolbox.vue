@@ -108,8 +108,7 @@ onUnmounted(()=>clearTimeout(timeout))
 <template>
 <main class="toolbox">
   <template v-if="!current">
-    <div class="kicker">OTTO / TOOLS</div>
-    <h1>{{tr('工具箱','Tools')}}</h1>
+    <SectionTitle section="tools" />
     <p>{{privacy}}</p>
     <div class="filters">
       <label class="search">

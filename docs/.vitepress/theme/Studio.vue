@@ -9,6 +9,7 @@ const {lang,frontmatter}=useData()
 const en=computed(()=>lang.value==='en')
 const link=path=>withBase((en.value?'/en/':'/')+path)
 const canvas=ref(null)
+const ready=ref(false)
 let sculpture
 const featuredTools=tools.filter(tool=>['json','timestamp','image','base64','qr'].includes(tool.id))
 const resourceNames=['ChatGPT','Claude','GitHub','Figma','Apple Developer','MDN Web Docs']
@@ -21,9 +22,14 @@ const projects=[
   {name:'开发博客',nameEn:'Development blog',kind:'VITEPRESS / WRITING',zh:'用 VitePress 构建的双语开发笔记与作品集。',en:'A bilingual development journal and portfolio built with VitePress.',href:'/posts/',labelZh:'阅读文章',labelEn:'Read articles'}
 ]
 onMounted(async()=>{
-  const {mount}=await import('./loop')
-  if(canvas.value){
-    sculpture=mount(canvas.value,withBase('/piano.wav'))
+  try{
+    const {mount}=await import('./loop')
+    // Let the browser paint the poster before setting up WebGL on the main thread.
+    await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
+    if(!canvas.value)return
+    sculpture=mount(canvas.value,withBase('/piano.wav'),()=>{ready.value=true})
+  }catch(error){
+    console.warn('Keyboard preview only',error)
   }
 })
 onUnmounted(()=>sculpture?.dispose())
@@ -42,7 +48,10 @@ onUnmounted(()=>sculpture?.dispose())
       </div>
     </div>
     <figure class="keyboard-figure">
-      <canvas ref="canvas" :aria-label="en?'3D mechanical keyboard. Click or type to play piano notes and make KeyBot dance.':'3D 机械键盘。点击或打字弹奏钢琴，让 KeyBot 随音符起舞。'"></canvas>
+      <div class="keyboard-stage" :class="{ready}">
+        <img :src="withBase('/images/keyboard-preview.webp')" alt="" fetchpriority="high" draggable="false">
+        <canvas ref="canvas" :aria-label="en?'3D mechanical keyboard. Click or type to play piano notes and make KeyBot dance.':'3D 机械键盘。点击或打字弹奏钢琴，让 KeyBot 随音符起舞。'"></canvas>
+      </div>
       <figcaption><small>{{en?'Code by day. Piano by night.':'白天用键盘写代码，晚上用键盘弹钢琴。'}}</small></figcaption>
     </figure>
   </section>
@@ -70,7 +79,7 @@ onUnmounted(()=>sculpture?.dispose())
       <span class="section-note">{{en?'SIX PICKS FOR THE DAILY WORKFLOW':'日常开发常用的 6 个站点'}}</span>
     </header>
     <div class="resource-grid">
-      <a v-for="site in resources" :key="site.name" class="resource-card" :href="site.href" target="_blank" rel="noopener noreferrer" :title="en?site.en:site.zh">
+      <a v-for="site in resources" :key="site.name" class="resource-card" :href="site.url" target="_blank" rel="noopener noreferrer" :title="en?site.en:site.zh">
         <ResourceIcon :icon="site.icon" :category="site.category" />
         <span class="resource-copy"><strong>{{site.name}}</strong><small>{{en?site.en:site.zh}}</small></span>
         <span class="resource-arrow">↗</span>
