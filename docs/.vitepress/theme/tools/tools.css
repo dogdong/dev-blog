@@ -80,3 +80,5 @@ form .actions{margin:0;padding:0 18px 18px}
 .tool-tabs a{padding:10px 0;color:var(--vp-c-text-2);border-bottom:2px solid transparent}
 .tool-tabs a[aria-current],.tool-tabs a:hover{color:var(--brand);border-bottom-color:currentColor}
 @media(max-width:500px){.tool-tabs{font-size:13px;gap:0;justify-content:space-between}}
+
+.placements + .cards{margin-top:14px}

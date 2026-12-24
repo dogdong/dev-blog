@@ -1,4 +1,5 @@
 <script setup>
+import SponsorSlots from '../components/SponsorSlots.vue'
 import ToolSelect from './ToolSelect.vue'
 import {computed,ref,onMounted,onUnmounted,watch} from 'vue'
 import {useData,withBase} from 'vitepress'
@@ -119,6 +120,7 @@ onUnmounted(()=>clearTimeout(timeout))
         <button v-for="[id,zh,english] in categories" :key="id" :aria-pressed="category===id" @click="category=id">{{tr(zh,english)}}</button>
       </div>
     </div>
+    <SponsorSlots toolbox />
     <p v-if="!matches.length" class="empty">{{tr('没有符合条件的工具。','No matching tools.')}} <button @click="query='';category='all'">{{tr('重置筛选','Reset filters')}}</button></p>
     <div class="cards">
       <a v-for="t in matches" :key="t.id" :href="link(t.id)" :class="t.id">

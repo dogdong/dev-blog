@@ -9,13 +9,13 @@ const root=fileURLToPath(new URL('../',import.meta.url))
 const {posts,drafts}=catalog(root)
 function locale(en: boolean) {
   const base = en ? '/en/' : '/'
-  const names = en ? ['Home','Writing','Tools','Projects','About'] : ['首页','文章','工具箱','作品','关于']
+  const names = en ? ['Home','Writing','Tools','Resources','Projects','About'] : ['首页','文章','工具箱','导航','作品','关于']
   return {
     label: en ? 'English' : '简体中文',
     lang: en ? 'en' : 'zh-CN',
     title: en ? 'Otto · yy-otto Studio' : 'Otto（奥托 / yy-otto）· 开发博客',
     themeConfig: {
-      nav: ['', 'posts/', 'tools/', 'projects/', 'about'].map((slug,i)=>({text:names[i],link:base+slug})),
+      nav: ['', 'posts/', 'tools/', 'resources/', 'projects/', 'about'].map((slug,i)=>({text:names[i],link:base+slug})),
       outline: {label:en?'On this page':'本页目录'},
       returnToTopLabel: en?'Back to top':'回到顶部',
       darkModeSwitchLabel: en?'Appearance':'外观',
@@ -144,6 +144,7 @@ export default defineConfig({
       'en/', 'en/posts/', 'en/projects/', 'en/about/'
     ])
     for(const prefix of ['', 'en/']){
+      routes.add(prefix+'resources/')
       routes.add(prefix+'tools/')
       for(const tool of tools)routes.add(prefix+'tools/'+tool.id+'.html')
     }

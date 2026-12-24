@@ -1,0 +1,17 @@
+[
+  {"name":"ChatGPT","url":"https://chatgpt.com/","category":"ai","icon":"chat","zh":"梳理需求、讨论代码，起草技术文档。","en":"Explore ideas, review code and draft technical docs."},
+  {"name":"GitHub","url":"https://github.com/","category":"dev","icon":"branch","zh":"托管代码、协作评审，发现开源项目。","en":"Host code, review changes and discover open source projects."},
+  {"name":"Figma","url":"https://www.figma.com/","category":"design","icon":"shapes","zh":"协作设计界面，制作可交互的产品原型。","en":"Design interfaces and build interactive prototypes together."},
+  {"name":"Apple Developer","url":"https://developer.apple.com/documentation/","category":"docs","icon":"phone","zh":"查阅 iOS、SwiftUI 和 UIKit 的 API 与示例。","en":"Look up iOS, SwiftUI and UIKit APIs and examples."},
+  {"name":"Excalidraw","url":"https://excalidraw.com/","category":"work","icon":"pen","zh":"在手绘风白板上画流程图和系统架构图。","en":"Sketch flowcharts and system diagrams on a shared whiteboard."},
+  {"name":"Claude","url":"https://claude.ai/","category":"ai","icon":"star","zh":"阅读长文档、提炼重点，讨论实现方案。","en":"Summarize long documents and compare implementation ideas."},
+  {"name":"CodePen","url":"https://codepen.io/","category":"dev","icon":"code","zh":"在线调试 HTML、CSS 和 JavaScript 交互。","en":"Try HTML, CSS and JavaScript in a live playground."},
+  {"name":"Lucide","url":"https://lucide.dev/icons/","category":"design","icon":"hex","zh":"搜索线性图标，调整描边并复制 SVG。","en":"Find line icons, adjust strokes and copy SVG markup."},
+  {"name":"MDN Web Docs","url":"https://developer.mozilla.org/","category":"docs","icon":"book","zh":"查阅 Web API、CSS 用法与浏览器兼容性。","en":"Check Web APIs, CSS syntax and browser compatibility."},
+  {"name":"Notion","url":"https://www.notion.com/","category":"work","icon":"page","zh":"整理笔记、项目计划和团队知识库。","en":"Organize notes, project plans and team knowledge."},
+  {"name":"Hugging Face","url":"https://huggingface.co/","category":"ai","icon":"layers","zh":"查找开源模型、数据集和 AI 应用演示。","en":"Browse open models, datasets and interactive AI demos."},
+  {"name":"StackBlitz","url":"https://stackblitz.com/","category":"dev","icon":"bolt","zh":"在浏览器里创建前端项目，分享问题复现。","en":"Build frontend apps in the browser and share reproductions."},
+  {"name":"Coolors","url":"https://coolors.co/","category":"design","icon":"palette","zh":"生成配色方案，为界面挑选主题色。","en":"Generate palettes and pick colors for an interface."},
+  {"name":"Linear","url":"https://linear.app/","category":"work","icon":"check","zh":"追踪缺陷、安排开发任务和迭代计划。","en":"Track bugs, organize tasks and plan development cycles."},
+  {"name":"Three.js","url":"https://threejs.org/docs/","category":"docs","icon":"cube","zh":"查找 WebGL 场景、材质与 3D 动画接口。","en":"Explore APIs for WebGL scenes, materials and 3D animation."}
+]
