@@ -27,6 +27,9 @@ importers:
         specifier: ^3.5.48
         version: 3.5.48
     devDependencies:
+      '@types/qrcode':
+        specifier: ^1.5.6
+        version: 1.5.6
       vitepress:
         specifier: 2.0.0-alpha.21
         version: 2.0.0-alpha.21(postcss@8.5.35)(qrcode@1.5.4)(yaml@2.9.1)
@@ -227,6 +230,12 @@ packages:
 
   '@types/mdurl@2.0.0':
     resolution: {integrity: sha512-RGdgjQUZba5p6QEFAVx2OGb8rQDL/cPRG7GiedRzMcJ1tYnUANBncjbSB1NRGwbvjcPeikRABz2nshyPk1bhWg==}
+
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
+
+  '@types/qrcode@1.5.6':
+    resolution: {integrity: sha512-te7NQcV2BOvdj2b1hCAHzAoMNuj65kNBMz0KBaxM6c3VGBOhU0dURQKOtH8CFNI/dsKkwlv32p26qYQTWoB5bw==}
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
@@ -682,6 +691,9 @@ packages:
   trim-lines@3.0.1:
     resolution: {integrity: sha512-kRj8B+YHZCc9kQYdWfJB2/oUl9rA99qbowYYBtr4ui4mZyAQ2JpvVBd/6U2YloATfqBhBTSMhTpgBHtU0Mf3Rg==}
 
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
+
   unist-util-is@6.0.1:
     resolution: {integrity: sha512-LsiILbtBETkDz8I9p1dQ0uyRUWuaQzd/cuEeS1hoRSyW5E5XGmTzlwY1OrNzzakGowI9Dr/I8HVaw4hTtnxy8g==}
 
@@ -937,16 +949,24 @@ snapshots:
 
   '@types/mdurl@2.0.0': {}
 
+  '@types/node@26.6.12':
+    dependencies:
+      undici-types: 8.9.0
+
+  '@types/qrcode@1.5.6':
+    dependencies:
+      '@types/node': 26.6.12
+
   '@types/unist@3.0.3': {}
 
   '@types/web-bluetooth@0.0.22': {}
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vitejs/plugin-vue@6.1.2(vite@8.4.5(yaml@2.9.1))(vue@3.5.48)':
+  '@vitejs/plugin-vue@6.1.2(vite@8.4.5(@types/node@26.6.12)(yaml@2.9.1))(vue@3.5.48)':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
-      vite: 8.4.5(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(yaml@2.9.1)
       vue: 3.5.48
 
   '@vue/compiler-core@3.5.48':
@@ -1352,6 +1372,8 @@ snapshots:
 
   trim-lines@3.0.1: {}
 
+  undici-types@8.9.0: {}
+
   unist-util-is@6.0.1:
     dependencies:
       '@types/unist': 3.0.3
@@ -1385,7 +1407,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite@8.4.5(yaml@2.9.1):
+  vite@8.4.5(@types/node@26.6.12)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -1393,6 +1415,7 @@ snapshots:
       rolldown: 1.5.1
       tinyglobby: 0.2.17
     optionalDependencies:
+      '@types/node': 26.6.12
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
       yaml: 2.9.1
@@ -1405,7 +1428,7 @@ snapshots:
       '@iconify-json/simple-icons': 1.2.107
       '@shikijs/transformers': 4.7.0
       '@types/markdown-it': 14.2.0
-      '@vitejs/plugin-vue': 6.1.2(vite@8.4.5(yaml@2.9.1))(vue@3.5.48)
+      '@vitejs/plugin-vue': 6.1.2(vite@8.4.5(@types/node@26.6.12)(yaml@2.9.1))(vue@3.5.48)
       '@vue/devtools-api': 8.2.1
       '@vue/shared': 3.5.48
       '@vueuse/core': 15.1.0(vue@3.5.48)
@@ -1414,7 +1437,7 @@ snapshots:
       mark.js: 8.11.1
       minisearch: 7.2.0
       shiki: 4.7.0
-      vite: 8.4.5(yaml@2.9.1)
+      vite: 8.4.5(@types/node@26.6.12)(yaml@2.9.1)
       vue: 3.5.48
     optionalDependencies:
       postcss: 8.5.35

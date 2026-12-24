@@ -1,6 +1,7 @@
 <script setup>
 import SponsorSlots from '../components/SponsorSlots.vue'
 import ToolSelect from './ToolSelect.vue'
+import ToolIcon from './ToolIcon.vue'
 import {computed,ref,onMounted,onUnmounted,watch} from 'vue'
 import {useData,withBase} from 'vitepress'
 import {defineAsyncComponent} from 'vue'
@@ -108,7 +109,7 @@ onUnmounted(()=>clearTimeout(timeout))
 <main class="toolbox">
   <template v-if="!current">
     <div class="kicker">OTTO / TOOLS</div>
-    <h1>{{tr('工具箱','Tools')}}<span>.</span></h1>
+    <h1>{{tr('工具箱','Tools')}}</h1>
     <p>{{privacy}}</p>
     <div class="filters">
       <label class="search">
@@ -124,16 +125,7 @@ onUnmounted(()=>clearTimeout(timeout))
     <p v-if="!matches.length" class="empty">{{tr('没有符合条件的工具。','No matching tools.')}} <button @click="query='';category='all'">{{tr('重置筛选','Reset filters')}}</button></p>
     <div class="cards">
       <a v-for="t in matches" :key="t.id" :href="link(t.id)" :class="t.id">
-        <i aria-hidden="true">
-          <svg v-if="t.icon==='clock'" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
-          <svg v-else-if="t.icon==='link'" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
-          <svg v-else-if="t.icon==='qr'" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v3h4v3m-6 0h1m5-7v1"/></svg>
-          <svg v-else-if="t.icon==='image'" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 6 7"/></svg>
-          <svg v-else-if="t.icon==='app'" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M7 16l5-9 5 9M7 13h10"/></svg>
-          <svg v-else-if="t.icon==='lock'" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
-          <svg v-else-if="t.icon==='img64'" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3m-2-8-2 10"/></svg>
-          <template v-else>{{t.icon}}</template>
-        </i>
+        <ToolIcon :id="t.id" :icon="t.icon" />
         <b aria-hidden="true">↗</b>
         <h2>{{title(t)}}</h2><p>{{desc(t)}}</p>
       </a>
