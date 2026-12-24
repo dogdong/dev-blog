@@ -40,7 +40,7 @@ onUnmounted(()=>sculpture?.dispose())
     <div class="hero-copy">
       <small class="eyebrow"><b>●</b> OTTO / {{en?'INDEPENDENT DEVELOPER':'INDEPENDENT DEVELOPER'}}</small>
       <h1>Hello World</h1>
-      <p>{{en?'Writing down my thoughts. Always building.':'记录思想，持续构建。'}}</p>
+      <p>Stay hungry. Stay foolish.</p>
       <div class="hero-actions">
         <a class="key-cta" href="#toolbox">{{en?'Explore the toolbox':'探索工具箱'}} <span>↗</span></a>
         <a class="text-cta" href="https://github.com/yy-otto" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
