@@ -29,10 +29,16 @@ export function createSetup(length,account,issuer){
   return new TOTP({secret:new Secret({buffer:bytes.buffer}),label:account.trim()||'OTTO',issuer:issuer.trim(),digits:6,period:30,algorithm:'SHA1'})
 }
 
-export function timeOffset(response,start,end){
+export function timeOffset(response,start,end,previous){
   const date=Date.parse(response.headers.get('date'))
   const age=Number(response.headers.get('age')||0)
-  if(!response.ok||!Number.isFinite(date)||age!==0||end-start>3000||end<start)throw Error('clock')
+  if(!response.ok||!Number.isFinite(date)||end-start>3000||end<start)throw Error('clock')
+  // Some CDNs stamp a fresh Date even when the underlying page is cached.
+  // Only trust cached samples when Date advances with the measured interval.
+  if(age!==0){
+    if(!previous||!Number.isFinite(previous.date)||date<=previous.date||
+      Math.abs(date-previous.date-((start+end)/2-previous.midpoint))>1000)throw Error('clock')
+  }
   // HTTP Date has whole-second precision. Estimate the middle of that second.
   return Math.round(date+500-(start+end)/2)
 }

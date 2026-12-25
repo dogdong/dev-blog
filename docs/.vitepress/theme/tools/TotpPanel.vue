@@ -48,14 +48,24 @@ async function syncClock(){
   syncing.value=true
   const controller=new AbortController()
   request=controller
-  const timeout=setTimeout(()=>controller.abort(),4000)
+  const timeout=setTimeout(()=>controller.abort(),6500)
   try{
     const url=new URL(location.pathname,location.origin)
-    const start=Date.now()
-    url.searchParams.set('clock',String(start))
-    const response=await fetch(url,{method:'HEAD',mode:'same-origin',redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
-    if(controller!==request)return
-    offset.value=timeOffset(response,start,Date.now())
+    let previous
+    for(let i=0;i<2;i++){
+      const start=Date.now()
+      url.searchParams.set('clock',String(start))
+      const response=await fetch(url,{method:'HEAD',mode:'same-origin',redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal})
+      if(controller!==request)return
+      const end=Date.now()
+      if(i===0 && response.ok && Number(response.headers.get('age'))>0){
+        previous={date:Date.parse(response.headers.get('date')),midpoint:(start+end)/2}
+        await new Promise(resolve=>setTimeout(resolve,1200))
+        continue
+      }
+      offset.value=timeOffset(response,start,end,previous)
+      break
+    }
     failed.value=false
   }catch{
     if(controller!==request)return
