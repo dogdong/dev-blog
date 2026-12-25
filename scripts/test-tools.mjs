@@ -43,3 +43,25 @@ for(const algorithm of hashes){
 }
 assert.throws(()=>parseImage('data:text/html;base64,YQ=='))
 console.log('Crypto checks passed')
+
+// RFC 6238 Appendix B, public SHA-1 test key.
+import {generator,fromQr,createSetup,timeOffset} from '../docs/.vitepress/theme/tools/totp.mjs'
+const testKey='GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ'
+const uri='otpauth://totp/Test?secret='+testKey
+assert.equal(generator(testKey,{digits:8}).generate({timestamp:59000}),'94287082')
+assert.equal(fromQr(uri).generate({timestamp:59000}),'287082')
+assert.equal(fromQr(uri+'&digits=8').generate({timestamp:1111111109000}),'07081804')
+for(const invalid of ['https://example.org',uri.replace('/totp/','/hotp/'),uri+'&period=0',uri+'&secret=abc',uri+'&digits=9']){
+  assert.throws(()=>fromQr(invalid))
+}
+for(const length of [16,32,64]){
+  const setup=createSetup(length,'otto@example.com','OTTO')
+  assert.equal(setup.secret.base32.length,length)
+  assert.equal(fromQr(setup.toString()).generate({timestamp:59000}),setup.generate({timestamp:59000}))
+}
+const clockResponse=new Response(null,{headers:{date:new Date(60000).toUTCString()}})
+assert.equal(timeOffset(clockResponse,59000,60000),1000)
+assert.throws(()=>timeOffset(clockResponse,50000,60000))
+clockResponse.headers.set('age','25')
+assert.throws(()=>timeOffset(clockResponse,59000,60000))
+console.log('TOTP checks passed')

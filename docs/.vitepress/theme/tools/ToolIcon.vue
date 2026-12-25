@@ -14,6 +14,7 @@ defineProps({
     <svg v-else-if="icon==='app'" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M7 16l5-9 5 9M7 13h10"/></svg>
     <svg v-else-if="icon==='lock'" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
     <svg v-else-if="icon==='img64'" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3m-2-8-2 10"/></svg>
+    <svg v-else-if="icon==='shield'" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 12l3 3 5-6"/></svg>
     <template v-else>{{icon}}</template>
   </i>
 </template>

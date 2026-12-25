@@ -39,6 +39,19 @@
     "category": "encoding"
   },
   {
+    "id": "2fa",
+    "icon": "shield",
+    "title": [
+      "2FA 验证器",
+      "2FA authenticator"
+    ],
+    "description": [
+      "在本机生成 TOTP 动态验证码、随机密钥和设置二维码。",
+      "Generate TOTP codes, random keys and setup QR codes locally."
+    ],
+    "category": "encoding"
+  },
+  {
     "id": "hash",
     "icon": "#",
     "title": [

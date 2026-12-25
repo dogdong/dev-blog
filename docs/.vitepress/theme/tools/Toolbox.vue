@@ -9,6 +9,7 @@ import Extras from './Extras.vue'
 import tools from './catalog.json'
 import {jsonText,base64,urlText,fromUnix,fromWall,wallTime} from './convert.mjs'
 
+const TotpPanel=defineAsyncComponent(()=>import('./TotpPanel.vue'))
 const DevTools=defineAsyncComponent(()=>import('./DevTools.vue'))
 const CryptoPanel=defineAsyncComponent(()=>import('./CryptoPanel.vue'))
 const tabs=['crypto','hash','base64','image64']
@@ -136,7 +137,8 @@ onUnmounted(()=>clearTimeout(timeout))
     <nav v-if="tabs.includes(tool)" class="tool-tabs" :aria-label="tr('加密与编码','Crypto & encoding')">
       <a v-for="(id,i) in tabs" :key="id" :href="link(id)" :aria-current="id===tool?'page':undefined">{{tr(['加密解密','散列哈希','Base64','图片转换'][i],['Encryption','Hash','Base64','Images'][i])}}</a>
     </nav>
-    <DevTools v-if="tool==='uuid'||tool==='regex'" :key="tool" :tool="tool" :en="en"/>
+    <TotpPanel v-if="tool==='2fa'" :en="en"/>
+    <DevTools v-else-if="tool==='uuid'||tool==='regex'" :key="tool" :tool="tool" :en="en"/>
     <CryptoPanel v-else-if="tabs.includes(tool)&&tool!=='base64'" :key="tool" :tool="tool" :en="en"/>
     <Extras v-else-if="['diff','qr','image','app-icon'].includes(tool)" :key="tool" :tool="tool" :en="en"/>
     <template v-else-if="tool==='timestamp'">
@@ -183,7 +185,7 @@ onUnmounted(()=>clearTimeout(timeout))
       <p role="status">{{status}}</p>
     </template>
     <p v-if="error" role="alert">{{error}}</p>
-    <p class="meta">{{privacy}}</p>
+    <p v-if="tool!=='2fa'" class="meta">{{privacy}}</p>
   </template>
 </main>
 </template>

@@ -24,7 +24,7 @@ export default {
         return {...theme.value,i18nRouting:()=>fm.translation||fallback}
       })})
       return ()=>h(DefaultTheme.Layout,null,{
-        'layout-bottom':()=>[h(SponsorRail),h('div',{class:'mobile-sponsor'},[h(SponsorCard)]),h(MyFooter)],
+        'layout-bottom':()=>frontmatter.value.noSponsor?h(MyFooter):[h(SponsorRail),h('div',{class:'mobile-sponsor'},[h(SponsorCard)]),h(MyFooter)],
         'nav-bar-title-before':()=>h(OttoLogo),
         'aside-outline-after':()=>frontmatter.value.article?h(SponsorCard):null,
         'doc-before':()=>{
